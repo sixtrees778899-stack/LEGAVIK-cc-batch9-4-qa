@@ -1,0 +1,37 @@
+{
+  "tool_name": "LEGAVIK Independent Recovery Tool",
+  "tool_version": "1.2.0",
+  "build_identity": "legavik-independent-recovery-tool-archive-v2-issue-497-1.2.0",
+  "supported": {
+    "recovery_kit_version": [
+      1
+    ],
+    "archive_version": [
+      1,
+      2
+    ],
+    "snapshot_version": [
+      1,
+      2
+    ],
+    "knowledge_map_schema_versions": [
+      1,
+      2
+    ]
+  },
+  "dependencies": {
+    "account_login": false,
+    "supabase": false,
+    "supabase_auth": false,
+    "backend_api": false,
+    "server_secret": false,
+    "browser_web_crypto": true,
+    "arweave_gateway": true
+  },
+  "customer_materials_embedded": false,
+  "artifact": {
+    "filename": "LEGAVIK-Independent-Recovery-Tool-V1.2.0.html",
+    "sha256": "7acaebc1b2a2079addc1dee9cbb58ced2c245af698942d742ea0e221efe5c5c4",
+    "media_type": "text/html"
+  }
+}
