@@ -1,132 +1,132 @@
 {
   "schema_version": 1,
-  "deployment_identity": "legavik-main-9dc5e65b7c5c-qa-20261205-1",
-  "release": "legavik-main-9dc5e65b7c5c-qa-20261205-1",
-  "release_timestamp": "2026-12-04T22:58:26.098Z",
-  "source_commit": "9dc5e65b7c5c871c87c64be3151c5fdd605e08a3",
+  "deployment_identity": "legavik-main-8d1ae6d555a0-qa-20261205-1",
+  "release": "legavik-main-8d1ae6d555a0-qa-20261205-1",
+  "release_timestamp": "2026-12-04T23:32:19.951Z",
+  "source_commit": "8d1ae6d555a08f23297b72b555dad7c93b6e93ac",
   "canonical_origin": "https://sixtrees778899-stack.github.io",
-  "canonical_entry": "https://sixtrees778899-stack.github.io/LEGAVIK-cc-batch9-4-qa/web/v3-crypto/index.html?release=legavik-main-9dc5e65b7c5c-qa-20261205-1#home",
+  "canonical_entry": "https://sixtrees778899-stack.github.io/LEGAVIK-cc-batch9-4-qa/web/v3-crypto/index.html?release=legavik-main-8d1ae6d555a0-qa-20261205-1#home",
   "html": [
     {
       "path": "web/admin/signer-ledger.html",
-      "sha256": "c9aa353be40fc974d1f1f041fee4dbe8ea1986f6d40572ed465707d978c1dfa8"
+      "sha256": "3b61c22e61f55eb4d6e13051367bf046902d2c279f1d52be3aae4174701506e9"
     },
     {
       "path": "web/v3-crypto/index.html",
-      "sha256": "8a6bd547e91aced93f61299bba0fe821c952bb86b9255bc4ab68d74d4c1f10fa"
+      "sha256": "6e8e5d2f72ab776ddd036ee5573451437ab49e77601da84b00f0b29b59f22121"
     },
     {
       "path": "web/account/index.html",
-      "sha256": "199783c91f210390ae48c15f42589ce2c6cfebd5540ff3e68b08d6ae2d4b8de6"
+      "sha256": "aaf27e0f441a70283cdd2bfeec10e5ad97a90596f485ed3c94e758abe985c806"
     },
     {
       "path": "web/v2/index.html",
-      "sha256": "403f9f4a408e331d599681bc5c70b0345e742ebec795a90320f4cd9b85f9272d"
+      "sha256": "64ceb3da32a22763446de67975c082dc6484785dd121bdd34f4155c8eb3994d6"
     },
     {
       "path": "web/recover.html",
-      "sha256": "4b990efa65e4727fda795b18343bd7eca1a20cb5fb54844ebf2be1da24f95d22"
+      "sha256": "385d5ab5440725ac1111b5c7e78205ad1faa4a68b4386e75f07fa1d352285926"
     }
   ],
   "assets": [
     {
-      "path": "web/admin/signer-ledger.legavik-main-9dc5e65b7c5c-qa-20261205-1.bundle.js",
+      "path": "web/admin/signer-ledger.legavik-main-8d1ae6d555a0-qa-20261205-1.bundle.js",
       "sha256": "2edf5a2cfdf2af417e3a7e97037bb8de3f8156ab98d770ac403d6fc312f0bf66"
     },
     {
-      "path": "web/canonical-runtime-gate.legavik-main-9dc5e65b7c5c-qa-20261205-1.js",
-      "sha256": "6241762b94a44c92519605a18f9a54e69994e39489bb204a8857430e12fbacda"
+      "path": "web/canonical-runtime-gate.legavik-main-8d1ae6d555a0-qa-20261205-1.js",
+      "sha256": "b2c40966cad6fd6fc93c7a7cc000734a920a6685b2122a435635f50d38525deb"
     },
     {
-      "path": "web/canonical-entry-recovery.legavik-main-9dc5e65b7c5c-qa-20261205-1.js",
-      "sha256": "a9f0c8cc67e74c078fbf12c2ed847200821740e19301d0a16615c25792aaec0a"
+      "path": "web/canonical-entry-recovery.legavik-main-8d1ae6d555a0-qa-20261205-1.js",
+      "sha256": "5079ed0e2266b53d7900004b852849ecc8a21c97e0f7941317c702dbb5e3782a"
     },
     {
-      "path": "web/recover.legavik-main-9dc5e65b7c5c-qa-20261205-1.bundle.js",
-      "sha256": "a3527f4582aa3749d592b53c55d552f0d91c427d95736e166ca434db5fd9a550"
+      "path": "web/recover.legavik-main-8d1ae6d555a0-qa-20261205-1.bundle.js",
+      "sha256": "049664139eb5550e3de1534c331a2b8e56c584163a46c3bd3dac21c173811472"
     },
     {
-      "path": "web/styles.legavik-main-9dc5e65b7c5c-qa-20261205-1.css",
+      "path": "web/styles.legavik-main-8d1ae6d555a0-qa-20261205-1.css",
       "sha256": "4efb1b1719d3c9e1dba4fef71e2a9055aa5d55b51e601899b5b25c58e0f47325"
     },
     {
-      "path": "web/recovery-workspace.legavik-main-9dc5e65b7c5c-qa-20261205-1.css",
+      "path": "web/recovery-workspace.legavik-main-8d1ae6d555a0-qa-20261205-1.css",
       "sha256": "d3d7091b9888de662b0d8ef9ca4eb10dc0520c012791a1744a033973b98160e2"
     },
     {
-      "path": "web/account/canonical-entry.legavik-main-9dc5e65b7c5c-qa-20261205-1.js",
-      "sha256": "900e5cc5957060c4874472285c79c47c63b12f6178cdb6cd5aa3621fd725a389"
+      "path": "web/account/canonical-entry.legavik-main-8d1ae6d555a0-qa-20261205-1.js",
+      "sha256": "66e55ecbd6f58fd6b33567ab5153e108cc1ae02820b35efecd048a052b7b5f3b"
     },
     {
-      "path": "web/account/public-config.legavik-main-9dc5e65b7c5c-qa-20261205-1.js",
-      "sha256": "cb52e4cec0109d8b6bb95b22208cdd25ce54e154b53262d8fc010dde7c26ec78"
+      "path": "web/account/public-config.legavik-main-8d1ae6d555a0-qa-20261205-1.js",
+      "sha256": "16d3c4cb6f01c4eb436b4b1de7f7a98489430c954482ea78c02b63852ff7ea62"
     },
     {
-      "path": "web/account/account-nav-bridge.legavik-main-9dc5e65b7c5c-qa-20261205-1.bundle.js",
-      "sha256": "e39c54ade462b9e0393c74df087c4ac122f3dbbe86aec54e892e40f6a9981791"
+      "path": "web/account/account-nav-bridge.legavik-main-8d1ae6d555a0-qa-20261205-1.bundle.js",
+      "sha256": "7567aae1c5bf5077756f07246cd97453ae3cb94e822fe5440a0188380f258e97"
     },
     {
-      "path": "web/account/account-app.legavik-main-9dc5e65b7c5c-qa-20261205-1.bundle.js",
-      "sha256": "06c5dfba44b6a14a379aa6cd93eb28510abff3fe0f79045662e32a571f7bb0fe"
+      "path": "web/account/account-app.legavik-main-8d1ae6d555a0-qa-20261205-1.bundle.js",
+      "sha256": "8ee1335b0365d65ab57bd336dcff075b6cf04ff8430700ce65df0584ee6e66ae"
     },
     {
-      "path": "web/account/account.legavik-main-9dc5e65b7c5c-qa-20261205-1.css",
-      "sha256": "5859ba471420c7cad1229e720174faa3e4308821bac68ff7a88e5e22c3c0f895"
+      "path": "web/account/account.legavik-main-8d1ae6d555a0-qa-20261205-1.css",
+      "sha256": "c8d2f9bf304cbf056a825a5de7e67c85c6923496fc9d6e2fd71fa45ba29f6f48"
     },
     {
-      "path": "web/account/auth-ux.legavik-main-9dc5e65b7c5c-qa-20261205-1.css",
+      "path": "web/account/auth-ux.legavik-main-8d1ae6d555a0-qa-20261205-1.css",
       "sha256": "9dca43406b20b3d8249cfb5b75f0c91af8201812cee15d2ef7d03538caf6291f"
     },
     {
-      "path": "web/v2/canonical-entry.legavik-main-9dc5e65b7c5c-qa-20261205-1.js",
-      "sha256": "0b1524f96e55f5e3a3c3073679ed04617583e6ec328f2c8f0eccb024f26ced06"
+      "path": "web/v2/canonical-entry.legavik-main-8d1ae6d555a0-qa-20261205-1.js",
+      "sha256": "282c2507e56c534d7f39654b1b54ab9ad9c4fe1f5c6e365c417213023c047400"
     },
     {
-      "path": "web/v2/v2-app.legavik-main-9dc5e65b7c5c-qa-20261205-1.bundle.js",
-      "sha256": "b7fb61ba10d20bedd94758f353254d3737f436d838d5b65f93484cd629da79fd"
+      "path": "web/v2/v2-app.legavik-main-8d1ae6d555a0-qa-20261205-1.bundle.js",
+      "sha256": "748f06ecdf9ba2f3aa8b449e218079dd6d680d6d6a532f05ffd8f56a5150b835"
     },
     {
-      "path": "web/v2/v2.legavik-main-9dc5e65b7c5c-qa-20261205-1.css",
+      "path": "web/v2/v2.legavik-main-8d1ae6d555a0-qa-20261205-1.css",
       "sha256": "644a10ed80352be4e373f5a6cb7e8e7e28de2e9ba50ec7e5800fdc074eb08f4a"
     },
     {
-      "path": "web/v2/readiness.legavik-main-9dc5e65b7c5c-qa-20261205-1.css",
+      "path": "web/v2/readiness.legavik-main-8d1ae6d555a0-qa-20261205-1.css",
       "sha256": "ab68f659ecf59ec0cdb2cadd34c02ef24802686ff82bf35f85dc50ba3018728a"
     },
     {
-      "path": "web/v2/product-integration.legavik-main-9dc5e65b7c5c-qa-20261205-1.css",
+      "path": "web/v2/product-integration.legavik-main-8d1ae6d555a0-qa-20261205-1.css",
       "sha256": "aad92ecd290ded0a55cf73f8254cac99ad58409d038eda01eb88728caa04f9bf"
     },
     {
-      "path": "web/v3-crypto/canonical-entry.legavik-main-9dc5e65b7c5c-qa-20261205-1.js",
-      "sha256": "9e25191b4001d84d91061cec0293e4b59302d562659294b6997297c03d319e47"
+      "path": "web/v3-crypto/canonical-entry.legavik-main-8d1ae6d555a0-qa-20261205-1.js",
+      "sha256": "4f5f2065d6b1a9abcfe437b696dc5200884c4f5d584c60c760bd19b38ca38ddc"
     },
     {
-      "path": "web/v3-crypto/product-v1.legavik-main-9dc5e65b7c5c-qa-20261205-1.css",
+      "path": "web/v3-crypto/product-v1.legavik-main-8d1ae6d555a0-qa-20261205-1.css",
       "sha256": "670c58c748bca005564833796c3137de6f61458bc74585299d7ed88c7d069583"
     },
     {
-      "path": "src/ui/skrek-global-header.legavik-main-9dc5e65b7c5c-qa-20261205-1.css",
+      "path": "src/ui/skrek-global-header.legavik-main-8d1ae6d555a0-qa-20261205-1.css",
       "sha256": "d7ef35b100b21cc9211ea145085f6c268ddd6870f72ca5fc0677c72c7bfaef40"
     },
     {
-      "path": "web/v3-crypto/product-v1.legavik-main-9dc5e65b7c5c-qa-20261205-1.bundle.js",
-      "sha256": "02c2206fa187adfb753f297f31acdd2088f458d227cc436b7433b354a1bc90c2"
+      "path": "web/v3-crypto/product-v1.legavik-main-8d1ae6d555a0-qa-20261205-1.bundle.js",
+      "sha256": "e60f93a90d0355e5b3596deb3518547cdcf673287829499b080d5a798521e1ab"
     },
     {
-      "path": "web/v3-crypto/modules/account-nav-bridge.legavik-main-9dc5e65b7c5c-qa-20261205-1.bundle.js",
-      "sha256": "553691821177720285f10a485b75a145fd61fb17654200b82fdedec9a9615150"
+      "path": "web/v3-crypto/modules/account-nav-bridge.legavik-main-8d1ae6d555a0-qa-20261205-1.bundle.js",
+      "sha256": "7d6f6e210d1d3f7b0f50f6f4f39dcd479819fc9b478aa85775a913b0e8f19902"
     },
     {
-      "path": "web/v3-crypto/modules/chunk-67MBGGQK.legavik-main-9dc5e65b7c5c-qa-20261205-1.bundle.js",
-      "sha256": "37c4af8f1341f8d95e90c5f4fc5b8eb76fb6ff4f0fd283346ccf104d1e91bc0e"
+      "path": "web/v3-crypto/modules/chunk-XMLZUZ4B.legavik-main-8d1ae6d555a0-qa-20261205-1.bundle.js",
+      "sha256": "7f147b926752c47788df15030bf5bdfcbf3e432c1a9a1af7c3ba7b29855c6250"
     },
     {
-      "path": "web/v3-crypto/modules/preferred-locale-OBFT5EZA.legavik-main-9dc5e65b7c5c-qa-20261205-1.bundle.js",
-      "sha256": "d816400f24f887065a7fab925c69c776650bc8d7312b16805e55564c34489dde"
+      "path": "web/v3-crypto/modules/preferred-locale-PAXG3GTI.legavik-main-8d1ae6d555a0-qa-20261205-1.bundle.js",
+      "sha256": "435ca23b2e8674c88f89202ce992a62925a48d8ce310e8a7896d47cfc0a93b86"
     },
     {
-      "path": "web/v3-crypto/modules/chunk-BHBXHO3G.legavik-main-9dc5e65b7c5c-qa-20261205-1.bundle.js",
+      "path": "web/v3-crypto/modules/chunk-VAY664V2.legavik-main-8d1ae6d555a0-qa-20261205-1.bundle.js",
       "sha256": "b8d6b83dc4cdab5da8bab4888949f7966489a41c456e39d1e61c07ea288f7e22"
     },
     {
@@ -135,7 +135,7 @@
     },
     {
       "path": "web/support/crisp-loader.js",
-      "sha256": "19d9c085707d0920e2a8a84fb8603990657e23cae92c6062f3bd25f58cc9ce42"
+      "sha256": "544bd6fdb761c7db433d1259f4ff6bc8e684a3a553776b96188a6760ec98ae1f"
     },
     {
       "path": "web/robots.txt",
@@ -176,6 +176,14 @@
     {
       "path": "web/assets/legavik-brand-master-v1.png",
       "sha256": "6f593c6aa75f69eda7cba735ea0387194544d8b2bafee4b5e562a79e46d9d38b"
+    },
+    {
+      "path": "web/assets/legavik-favicon-v2.svg",
+      "sha256": "0aa1e98dab3ece0648f85bf4cc2ce5d23ba3f5dc12b264a0ffffce6380a76932"
+    },
+    {
+      "path": "web/assets/legavik-logo-v2-goldmark.svg",
+      "sha256": "b24af25b33342856ebd76dc99438fb9c0654fc5c14bdc7d79f6d53c8fd5eee2f"
     },
     {
       "path": "web/assets/professional-preview-estate-planning.jpg",
