@@ -1,4 +1,4 @@
-// ../../../../../../private/tmp/legavik-environment-build-gPtmt7/src/shared/public-deployment.js
+// ../../../../../../private/tmp/legavik-environment-build-y7ZuEP/src/shared/public-deployment.js
 function publicDeployment(config, location) {
   const d = config?.deployment;
   if (!d || !["qa", "production"].includes(d.environment) || !["test", "live"].includes(d.stripeMode)) return null;
@@ -19,7 +19,7 @@ function publicDeployment(config, location) {
   }
 }
 
-// ../../../../../../private/tmp/legavik-environment-build-gPtmt7/web/support/crisp-loader.js
+// ../../../../../../private/tmp/legavik-environment-build-y7ZuEP/web/support/crisp-loader.js
 var WELCOME = "\u4F60\u597D\uFF0C\u8FD9\u91CC\u662F LEGAVIK \u5BA2\u670D\u3002\u8BF7\u52FF\u5728\u804A\u5929\u4E2D\u53D1\u9001\u52A9\u8BB0\u8BCD\u3001\u79C1\u94A5\u3001\u6062\u590D\u5BC6\u7801\u6216\u6062\u590D\u94A5\u5319\uFF08Recovery Kit\uFF09\u5185\u5BB9\uFF0C\u6211\u4EEC\u7684\u5DE5\u4F5C\u4EBA\u5458\u6C38\u8FDC\u4E0D\u4F1A\u5411\u4F60\u7D22\u53D6\u8FD9\u4E9B\u4FE1\u606F\u3002";
 var AWAY = "\u6211\u4EEC\u4F1A\u5728\u4E0B\u4E00\u4E2A\u5DE5\u4F5C\u65F6\u6BB5\u5F00\u59CB\u540E 30 \u5206\u949F\u5185\u56DE\u590D\u60A8\u3002";
 function outsideBusinessHours(date = /* @__PURE__ */ new Date()) {
@@ -33,6 +33,7 @@ function setCrispEmail(win, email) {
   return true;
 }
 async function bindCrispIdentity(win, onSessionLoaded = () => {
+}, onChatOpened = () => {
 }) {
   if (typeof win.$crisp?.push !== "function") return false;
   const status = (value) => {
@@ -97,6 +98,7 @@ async function bindCrispIdentity(win, onSessionLoaded = () => {
     }, 1e3);
   }]);
   win.$crisp.push(["on", "chat:opened", () => {
+    onChatOpened();
     attach();
     void applyVerifiedUser();
   }]);
@@ -111,6 +113,91 @@ async function bindCrispIdentity(win, onSessionLoaded = () => {
   };
   poll();
   return true;
+}
+function bindChatControls(win, doc) {
+  if (!doc.body) return () => {
+  };
+  const close = () => win.$crisp.push(["do", "chat:close"]);
+  const button = doc.createElement("button");
+  button.type = "button";
+  button.textContent = "\u2014";
+  button.addEventListener("click", close);
+  Object.assign(button.style, {
+    position: "fixed",
+    zIndex: "2147483647",
+    width: "44px",
+    height: "44px",
+    minWidth: "44px",
+    minHeight: "44px",
+    padding: "0",
+    boxSizing: "border-box",
+    border: "1px solid #fff",
+    borderRadius: "10px",
+    background: "#064c3c",
+    color: "#fff",
+    font: "700 22px/1 sans-serif",
+    cursor: "pointer"
+  });
+  let opened = false;
+  let panel;
+  const updatePosition = () => {
+    const next = doc.querySelector('.crisp-client #crisp-chatbox [data-chat-status][data-visible="true"]');
+    if (panel !== next) {
+      resizeObserver.disconnect();
+      panel = next;
+      if (panel) resizeObserver.observe(panel);
+    }
+    const rect = panel?.getBoundingClientRect();
+    if (!rect || rect.width < 60 || rect.height < 60 || panel.closest('[data-full-view="true"]') || win.getComputedStyle(panel).visibility !== "visible") {
+      button.remove();
+      return;
+    }
+    const locale = doc.documentElement.lang || win.CRISP_RUNTIME_CONFIG.locale;
+    button.setAttribute("aria-label", /^en(?:-|$)/i.test(locale) ? "Minimise chat" : "\u6536\u8D77\u804A\u5929");
+    button.style.left = `${rect.right - 52}px`;
+    button.style.top = `${rect.top + 8}px`;
+    if (!button.isConnected) doc.body.append(button);
+  };
+  const resizeObserver = new win.ResizeObserver(updatePosition);
+  const observer = new win.MutationObserver(updatePosition);
+  const onPointerDown = (event) => {
+    if (!event.composedPath().some((element) => element === button || element.classList?.contains("crisp-client"))) close();
+  };
+  const onKeyDown = (event) => {
+    if (event.key === "Escape" && !event.repeat && !event.isComposing) close();
+  };
+  const onOpen = () => {
+    if (opened) return;
+    opened = true;
+    doc.addEventListener("pointerdown", onPointerDown, true);
+    doc.addEventListener("keydown", onKeyDown, true);
+    win.addEventListener("resize", updatePosition);
+    win.addEventListener("scroll", updatePosition, true);
+    observer.observe(doc.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["data-visible", "data-full-view", "data-hidden", "lang"]
+    });
+    updatePosition();
+  };
+  win.$crisp.push(["on", "chat:closed", () => {
+    opened = false;
+    doc.removeEventListener("pointerdown", onPointerDown, true);
+    doc.removeEventListener("keydown", onKeyDown, true);
+    win.removeEventListener("resize", updatePosition);
+    win.removeEventListener("scroll", updatePosition, true);
+    observer.disconnect();
+    resizeObserver.disconnect();
+    panel = void 0;
+    button.remove();
+  }]);
+  const onReady = win.CRISP_READY_TRIGGER;
+  win.CRISP_READY_TRIGGER = function(...args) {
+    onReady?.apply(this, args);
+    if (win.$crisp.is("chat:opened")) onOpen();
+  };
+  return onOpen;
 }
 function installCrisp(win = window, doc = document, date = /* @__PURE__ */ new Date()) {
   const config = win.SKREK_PUBLIC_CONFIG, crisp = config?.crisp;
@@ -127,13 +214,14 @@ function installCrisp(win = window, doc = document, date = /* @__PURE__ */ new D
     win.$crisp.push(["set", "session:segments", [[deployment.environment]]]);
     if (doc.documentElement) doc.documentElement.dataset.crispQaTag = "QUEUED";
   };
+  const onChatOpened = bindChatControls(win, doc);
   let shown = false;
-  win.$crisp.push(["on", "chat:opened", () => {
+  void bindCrispIdentity(win, tagQa, () => {
+    onChatOpened();
     if (shown) return;
     shown = true;
     win.$crisp.push(["do", "message:show", ["text", WELCOME + (outsideBusinessHours(date) ? "\n" + AWAY : "")]]);
-  }]);
-  void bindCrispIdentity(win, tagQa);
+  });
   const script = doc.createElement("script");
   script.src = "https://client.crisp.chat/l.js";
   script.async = true;
