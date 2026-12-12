@@ -1,4 +1,4 @@
-// ../../../../../../private/tmp/legavik-environment-build-vNtUTw/src/shared/public-deployment.js
+// ../../../../../../private/tmp/legavik-environment-build-d94Jje/src/shared/public-deployment.js
 function publicDeployment(config, location) {
   const d = config?.deployment;
   if (!d || !["qa", "production"].includes(d.environment) || !["test", "live"].includes(d.stripeMode)) return null;
@@ -19,7 +19,7 @@ function publicDeployment(config, location) {
   }
 }
 
-// ../../../../../../private/tmp/legavik-environment-build-vNtUTw/web/support/crisp-loader.js
+// ../../../../../../private/tmp/legavik-environment-build-d94Jje/web/support/crisp-loader.js
 var WELCOME = "\u4F60\u597D\uFF0C\u8FD9\u91CC\u662F LEGAVIK \u5BA2\u670D\u3002\u8BF7\u52FF\u5728\u804A\u5929\u4E2D\u53D1\u9001\u52A9\u8BB0\u8BCD\u3001\u79C1\u94A5\u3001\u6062\u590D\u5BC6\u7801\u6216\u6062\u590D\u94A5\u5319\uFF08Recovery Kit\uFF09\u5185\u5BB9\uFF0C\u6211\u4EEC\u7684\u5DE5\u4F5C\u4EBA\u5458\u6C38\u8FDC\u4E0D\u4F1A\u5411\u4F60\u7D22\u53D6\u8FD9\u4E9B\u4FE1\u606F\u3002";
 var AWAY = "\u6211\u4EEC\u4F1A\u5728\u4E0B\u4E00\u4E2A\u5DE5\u4F5C\u65F6\u6BB5\u5F00\u59CB\u540E 30 \u5206\u949F\u5185\u56DE\u590D\u60A8\u3002";
 function outsideBusinessHours(date = /* @__PURE__ */ new Date()) {
@@ -120,23 +120,57 @@ function bindChatControls(win, doc) {
   const close = () => win.$crisp.push(["do", "chat:close"]);
   const button = doc.createElement("button");
   button.type = "button";
-  button.textContent = "\u2014";
+  const svgNamespace = "http://www.w3.org/2000/svg";
+  const icon = doc.createElementNS(svgNamespace, "svg");
+  icon.setAttribute("width", "12");
+  icon.setAttribute("height", "12");
+  icon.setAttribute("aria-hidden", "true");
+  const line = doc.createElementNS(svgNamespace, "line");
+  line.setAttribute("x1", "1");
+  line.setAttribute("x2", "11");
+  line.setAttribute("y1", "6");
+  line.setAttribute("y2", "6");
+  line.setAttribute("stroke", "currentColor");
+  line.setAttribute("stroke-width", "2");
+  line.setAttribute("stroke-linecap", "round");
+  icon.append(line);
+  button.append(icon);
   button.addEventListener("click", close);
+  const background = "rgba(255,255,255,0.92)";
+  const borderColor = "rgba(18,54,44,0.18)";
   Object.assign(button.style, {
     position: "fixed",
     zIndex: "2147483647",
-    width: "44px",
-    height: "44px",
-    minWidth: "44px",
-    minHeight: "44px",
+    width: "28px",
+    height: "28px",
+    minWidth: "28px",
+    minHeight: "28px",
     padding: "0",
     boxSizing: "border-box",
-    border: "1px solid #fff",
-    borderRadius: "10px",
-    background: "#064c3c",
-    color: "#fff",
-    font: "700 22px/1 sans-serif",
-    cursor: "pointer"
+    border: `1px solid ${borderColor}`,
+    borderRadius: "8px",
+    background,
+    boxShadow: "0 1px 3px rgba(0,0,0,0.12)",
+    color: "#12362c",
+    cursor: "pointer",
+    display: "grid",
+    placeItems: "center",
+    outlineOffset: "2px",
+    transition: "background 120ms, border-color 120ms"
+  });
+  button.addEventListener("mouseenter", () => {
+    button.style.background = "#fff";
+    button.style.borderColor = "rgba(18,54,44,0.35)";
+  });
+  button.addEventListener("mouseleave", () => {
+    button.style.background = background;
+    button.style.borderColor = borderColor;
+  });
+  button.addEventListener("focus", () => {
+    button.style.outline = "2px solid #12362c";
+  });
+  button.addEventListener("blur", () => {
+    button.style.outline = "";
   });
   let opened = false;
   let panel;
@@ -153,9 +187,11 @@ function bindChatControls(win, doc) {
       return;
     }
     const locale = doc.documentElement.lang || win.CRISP_RUNTIME_CONFIG.locale;
-    button.setAttribute("aria-label", /^en(?:-|$)/i.test(locale) ? "Minimise chat" : "\u6536\u8D77\u804A\u5929");
-    button.style.left = `${rect.right - 52}px`;
-    button.style.top = `${rect.top + 8}px`;
+    const label = /^en(?:-|$)/i.test(locale) ? "Minimise chat" : "\u6536\u8D77\u804A\u5929";
+    button.setAttribute("aria-label", label);
+    button.title = label;
+    button.style.left = `${rect.right - 36}px`;
+    button.style.top = `${rect.top + 6}px`;
     if (!button.isConnected) doc.body.append(button);
   };
   const resizeObserver = new win.ResizeObserver(updatePosition);
