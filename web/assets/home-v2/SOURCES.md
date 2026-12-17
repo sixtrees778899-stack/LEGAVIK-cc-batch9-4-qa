@@ -5,6 +5,7 @@ Homepage (Bato design, Figma "Home page " 788:646 / "Home page - Mobile" 793:138
 | File | Source |
 |---|---|
 | card-1.jpg | Pexels photo 19510843 (https://www.pexels.com/photo/19510843/), Figma image 631caf94, resized to 1000px wide |
+| card-1.webp | Same photo as card-1.jpg, 800×1200 WebP quality 78 (SITE-FIX-03, 2026-12-17: 310 KB → 127 KB); the site uses this file |
 | card-2.jpg | Pexels photo 7657749, Figma image 5871e4a8, resized |
 | card-3.jpg | Pexels photo 29249664, Figma image 0b4c11dc, resized |
 | about.jpg | Pexels photo 7278565, Figma image f1b04067, resized (shown mirrored, as in Figma) |
