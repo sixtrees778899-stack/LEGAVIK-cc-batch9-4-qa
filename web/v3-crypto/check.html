@@ -7,23 +7,32 @@
   <meta name="robots" content="noindex">
   <title>LEGAVIK self-check</title>
   <script src="./check-lang.js"></script>
-  <link rel="stylesheet" href="./product-v1.legavik-main-9e69368d72f9-qa-20261217-1.css">
-  <link rel="stylesheet" href="../../src/ui/skrek-global-header.legavik-main-9e69368d72f9-qa-20261217-1.css">
+  <link rel="stylesheet" href="./product-v1.legavik-main-238b2a34fb96-qa-20261217-1.css">
+  <link rel="stylesheet" href="../../src/ui/skrek-global-header.legavik-main-238b2a34fb96-qa-20261217-1.css">
   <style>
     #main { padding-block: 64px; }
     #main h1 { font-size: clamp(32px, 4vw, 48px); font-weight: 500; line-height: 1.1; letter-spacing: -.03em; }
     #self-check { display: block; width: 100%; height: 1400px; border: 0; margin-top: 32px; }
     @media (max-width: 640px) { #self-check { height: 1800px; } }
+    #self-check[data-state="pending"] { height: 0; margin: 0; visibility: hidden; }
+    .self-check-soon { margin-top: 32px; padding: 32px; max-width: 640px; border: 1px solid rgba(18, 54, 44, .16); border-radius: 16px; }
+    .self-check-soon[hidden] { display: none; }
+    .self-check-soon p { margin: 0 0 16px; font-size: 18px; line-height: 1.5; }
+    .self-check-soon p:last-child { margin: 0; }
   </style>
 </head>
 <body>
   <header id="site-header"></header>
   <main id="main" class="hb hb-wrap">
     <h1 lang="en">If something happened to you, could your family or someone you trust recover your crypto?</h1>
-    <iframe id="self-check" title="LEGAVIK self-check" loading="lazy" referrerpolicy="no-referrer"
+    <div id="self-check-soon" class="self-check-soon" role="status">
+      <p>The 2-minute check opens on 18 December. It never asks for keys, seed phrases or amounts.</p>
+      <p><a class="lv-link" href="./index.html#home" data-self-check-home>Back to LEGAVIK</a></p>
+    </div>
+    <iframe id="self-check" data-state="pending" title="LEGAVIK self-check" referrerpolicy="no-referrer"
       data-src="https://tally.so/embed/8Nkqgx?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1"></iframe>
   </main>
   <footer id="site-footer"></footer>
-  <script type="module" src="./product-v1.legavik-main-9e69368d72f9-qa-20261217-1.bundle.js"></script>
+  <script type="module" src="./product-v1.legavik-main-238b2a34fb96-qa-20261217-1.bundle.js"></script>
 </body>
 </html>
