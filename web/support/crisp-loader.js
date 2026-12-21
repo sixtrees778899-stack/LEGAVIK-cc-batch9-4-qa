@@ -1,4 +1,4 @@
-// ../../../../../../private/tmp/legavik-environment-build-fFdMr2/src/shared/public-deployment.js
+// ../../../../../../private/tmp/legavik-environment-build-A47hKE/src/shared/public-deployment.js
 function publicDeployment(config, location) {
   const d = config?.deployment;
   if (!d || !["qa", "production"].includes(d.environment) || !["test", "live"].includes(d.stripeMode)) return null;
@@ -19,9 +19,23 @@ function publicDeployment(config, location) {
   }
 }
 
-// ../../../../../../private/tmp/legavik-environment-build-fFdMr2/web/support/crisp-loader.js
+// ../../../../../../private/tmp/legavik-environment-build-A47hKE/web/support/crisp-loader.js
 var WELCOME = "\u4F60\u597D\uFF0C\u8FD9\u91CC\u662F LEGAVIK \u5BA2\u670D\u3002\u8BF7\u52FF\u5728\u804A\u5929\u4E2D\u53D1\u9001\u52A9\u8BB0\u8BCD\u3001\u79C1\u94A5\u3001\u6062\u590D\u5BC6\u7801\u6216\u6062\u590D\u94A5\u5319\uFF08Recovery Kit\uFF09\u5185\u5BB9\uFF0C\u6211\u4EEC\u7684\u5DE5\u4F5C\u4EBA\u5458\u6C38\u8FDC\u4E0D\u4F1A\u5411\u4F60\u7D22\u53D6\u8FD9\u4E9B\u4FE1\u606F\u3002";
 var AWAY = "\u6211\u4EEC\u4F1A\u5728\u4E0B\u4E00\u4E2A\u5DE5\u4F5C\u65F6\u6BB5\u5F00\u59CB\u540E 30 \u5206\u949F\u5185\u56DE\u590D\u4F60\u3002";
+var WELCOME_EN = "Hi, this is LEGAVIK support. Please never send seed phrases, private keys, your Recovery Password or the contents of your Recovery Kit in this chat. Our team will never ask you for them.";
+var AWAY_EN = "We'll reply to you within 30 minutes of the start of our next business hours.";
+function crispLocale(doc, location = doc?.defaultView?.location) {
+  let requested = null;
+  try {
+    requested = new URL(location?.href || "").searchParams.get("lang");
+  } catch {
+  }
+  if (requested === "en" || requested === "zh") return requested;
+  const cookie = String(doc?.cookie || "").split(";").map((part) => part.trim()).find((part) => part.startsWith("legavik_lang="));
+  const saved = cookie?.slice("legavik_lang=".length);
+  if (saved === "en" || saved === "zh") return saved;
+  return /^en(?:-|$)/i.test(doc?.documentElement?.lang || "") ? "en" : "zh";
+}
 function outsideBusinessHours(date = /* @__PURE__ */ new Date()) {
   const parts = Object.fromEntries(new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Sydney", weekday: "short", hour: "2-digit", hourCycle: "h23" }).formatToParts(date).map((p) => [p.type, p.value]));
   return ["Sat", "Sun"].includes(parts.weekday) || Number(parts.hour) < 9 || Number(parts.hour) >= 18;
@@ -287,7 +301,8 @@ function installCrisp(win = window, doc = document, date = /* @__PURE__ */ new D
   if (!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(crisp.websiteId || "") || win.CRISP_WEBSITE_ID) return false;
   win.$crisp = [];
   win.CRISP_WEBSITE_ID = crisp.websiteId;
-  win.CRISP_RUNTIME_CONFIG = { locale: "zh" };
+  const chatLocale = crispLocale(doc, location);
+  win.CRISP_RUNTIME_CONFIG = { locale: chatLocale };
   const tagQa = () => {
     win.$crisp.push(["set", "session:segments", [[deployment.environment]]]);
     if (doc.documentElement) doc.documentElement.dataset.crispQaTag = "QUEUED";
@@ -298,7 +313,8 @@ function installCrisp(win = window, doc = document, date = /* @__PURE__ */ new D
     onChatOpened();
     if (shown) return;
     shown = true;
-    win.$crisp.push(["do", "message:show", ["text", WELCOME + (outsideBusinessHours(date) ? "\n" + AWAY : "")]]);
+    const [welcome, away] = chatLocale === "en" ? [WELCOME_EN, AWAY_EN] : [WELCOME, AWAY];
+    win.$crisp.push(["do", "message:show", ["text", welcome + (outsideBusinessHours(date) ? "\n" + away : "")]]);
   });
   const script = doc.createElement("script");
   script.src = "https://client.crisp.chat/l.js";
@@ -311,8 +327,11 @@ function installCrisp(win = window, doc = document, date = /* @__PURE__ */ new D
 if (typeof window !== "undefined") installCrisp();
 export {
   AWAY,
+  AWAY_EN,
   WELCOME,
+  WELCOME_EN,
   bindCrispIdentity,
+  crispLocale,
   installCrisp,
   outsideBusinessHours,
   setCrispEmail
