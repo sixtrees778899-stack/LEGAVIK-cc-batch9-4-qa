@@ -16,7 +16,7 @@
 <ol class="flow"><li><b>在你的设备上</b>你选择文件、输入密码，浏览器把它们锁好</li><li><b>传到 LEGAVIK</b>我们收到的只是锁好的包，没有打开它的钥匙</li><li><b>在接收人手里</b>只有接收人自己保存的钥匙，才能打开交接包</li></ol></header>
 <main>
 <h2>先回答你最关心的：我上传的密码和文件，你们看得到吗？</h2>
-<p><strong>按照设计，我们看不到。</strong>在条件交接里，你选择的恢复钥匙、存储凭证，输入的恢复密码和附言，会先在你自己的浏览器里，用接收人的钥匙锁成一个交接包，然后才上传。我们收到并保存的只是这个锁好的包。能打开它的钥匙只在接收人自己手里，我们没有，也无法替他打开。</p>
+<p><strong>按照设计，我们看不到。</strong>在指定交接里，你选择的恢复钥匙、存储凭证，输入的恢复密码和附言，会先在你自己的浏览器里，用接收人的钥匙锁成一个交接包，然后才上传。我们收到并保存的只是这个锁好的包。能打开它的钥匙只在接收人自己手里，我们没有，也无法替他打开。</p>
 <p>我们看得到的是这些账户信息：你和接收人、联系人的邮箱，你设置的等待天数，交接包的大小和上传时间，以及交接的状态（比如有没有人提出申请）。</p>
 <p>下面详细解释这是怎么做到的。</p>
 <h2>你的电脑又不是「加密电脑」，怎么能加密？</h2>
@@ -26,10 +26,10 @@
 <p>所以，是谁给你加的密？是你自己的浏览器，用你的密码，在你的设备上加的密。我们提供的是方法，不经手你的钥匙。</p>
 <h2>我们为什么看不到？</h2>
 <p>因为按照设计，打开它所需要的东西不会交到我们手里：</p>
-<ul><li><strong>你的恢复密码不会以原文发给我们。</strong>建地图时，它只在你的浏览器内存里用来生成钥匙，不保存，也不上传。做条件交接时，它会先锁进交接包，我们打不开。</li><li><strong>我们收到的只是锁好的数据。</strong>恢复地图存放在公开的永久存储上，存的是加密后的内容。条件交接的交接包也是在你的电脑上锁好的，我们只保存这个锁好的包。</li><li><strong>恢复钥匙和存储凭证由你自己下载保管。</strong>我们的服务器不单独保存这两份文件。在条件交接里，它们只以锁好的形式放在交接包中。</li></ul>
+<ul><li><strong>你的恢复密码不会以原文发给我们。</strong>建地图时，它只在你的浏览器内存里用来生成钥匙，不保存，也不上传。做指定交接时，它会先锁进交接包，我们打不开。</li><li><strong>我们收到的只是锁好的数据。</strong>恢复地图存放在公开的永久存储上，存的是加密后的内容。指定交接的交接包也是在你的电脑上锁好的，我们只保存这个锁好的包。</li><li><strong>恢复钥匙和存储凭证由你自己下载保管。</strong>我们的服务器不单独保存这两份文件。在指定交接里，它们只以锁好的形式放在交接包中。</li></ul>
 <p>这也是为什么我们帮不了你找回恢复密码：我们手里没有可以用来找回的东西。如果忘了恢复密码，已经发布的地图就打不开了。所以设置时，请把它妥善保存，或者交给家人或你信任的人保管。</p>
 <h2>用的是什么锁？</h2>
-<ul><li><strong>恢复地图：</strong>AES-256-GCM 加密。钥匙由你的恢复密码经过 30 万次 PBKDF2-SHA-256 计算得出。故意算得慢，是为了让别人难以猜出你的密码。</li><li><strong>条件交接：</strong>交接包用接收人的公钥锁定，采用「传统算法 + 抗量子算法」的混合方案（X25519 + ML-KEM-768）。只有接收人保存的私钥能打开。这部分使用公开的开源加密库。</li></ul>
+<ul><li><strong>恢复地图：</strong>AES-256-GCM 加密。钥匙由你的恢复密码经过 30 万次 PBKDF2-SHA-256 计算得出。故意算得慢，是为了让别人难以猜出你的密码。</li><li><strong>指定交接：</strong>交接包用接收人的公钥锁定，采用「传统算法 + 抗量子算法」的混合方案（X25519 + ML-KEM-768）。只有接收人保存的私钥能打开。这部分使用公开的开源加密库。</li></ul>
 <p>这些都是公开的标准算法，不是我们自己发明的。</p>
 <h2>有没有「绝对安全」？</h2>
 <p>保证100%绝对的安全，相信任何一家公司都不会这么说，只要是在网上提供服务，任何一家互联网公司，都要防范网站被攻击、代码被改动的风险，我们也一样。</p>
@@ -51,7 +51,7 @@
 <ol class="flow"><li><b>On your device</b>You select the files and enter your password. Your browser locks them up.</li><li><b>Sent to LEGAVIK</b>We receive only the locked package. We don’t have the key to open it.</li><li><b>In the Recipient’s hands</b>Only the key the Recipient keeps can open the handover package.</li></ol></header>
 <main>
 <h2>First, the question that matters most to you — can you see the password and files I upload?</h2>
-<p><strong>By design, we can’t.</strong> With Conditional Handover, your own browser uses the Recipient’s key to lock the Recovery Kit and Storage Receipt you select, together with the Recovery Password and note you enter, into a handover package before uploading it. We receive and store only this locked package. Only the Recipient holds the key that opens it. We don’t have that key and can’t open the package for them.</p>
+<p><strong>By design, we can’t.</strong> With Designated Handover, your own browser uses the Recipient’s key to lock the Recovery Kit and Storage Receipt you select, together with the Recovery Password and note you enter, into a handover package before uploading it. We receive and store only this locked package. Only the Recipient holds the key that opens it. We don’t have that key and can’t open the package for them.</p>
 <p>We can see the following account information — your email address and those of the Recipient and Emergency Contact, the number of days you set for the waiting period, the size of the handover package and when it was uploaded, and the handover status (for example, whether anyone has submitted a request).</p>
 <p>Here’s how this works in detail.</p>
 <h2>How can your computer encrypt data if it isn’t an “encryption computer”?</h2>
@@ -61,10 +61,10 @@
 <p>So who encrypts your information for you? Your own browser does, using your password on your device. We provide the method and never handle your key.</p>
 <h2>Why can’t we see it?</h2>
 <p>Because the system is designed to keep what’s needed to unlock it out of our hands.</p>
-<ul><li><strong>Your Recovery Password is never sent to us in plain text.</strong> When you create a map, your password is used only in your browser’s memory to generate a key. It’s neither saved nor uploaded. With Conditional Handover, it’s locked inside the handover package first, and we can’t open it.</li><li><strong>We receive only locked data.</strong> Recovery maps are stored in encrypted form on public, permanent storage. Your computer also locks the handover package for Conditional Handover. We store only that locked package.</li><li><strong>You download and keep the Recovery Kit and Storage Receipt yourself.</strong> Our servers don’t store these two files separately. With Conditional Handover, they’re included in the handover package only in locked form.</li></ul>
+<ul><li><strong>Your Recovery Password is never sent to us in plain text.</strong> When you create a map, your password is used only in your browser’s memory to generate a key. It’s neither saved nor uploaded. With Designated Handover, it’s locked inside the handover package first, and we can’t open it.</li><li><strong>We receive only locked data.</strong> Recovery maps are stored in encrypted form on public, permanent storage. Your computer also locks the handover package for Designated Handover. We store only that locked package.</li><li><strong>You download and keep the Recovery Kit and Storage Receipt yourself.</strong> Our servers don’t store these two files separately. With Designated Handover, they’re included in the handover package only in locked form.</li></ul>
 <p>That’s also why we can’t help you retrieve your Recovery Password. We have nothing we could use to retrieve it. If you forget it, you won’t be able to open a map you’ve already published. So when you set it, keep it safe or ask a family member or someone you trust to keep it for you.</p>
 <h2>What kind of lock do we use?</h2>
-<ul><li><strong>Recovery maps</strong> use AES-256-GCM encryption. The key is derived from your Recovery Password using 300,000 iterations of PBKDF2-SHA-256. The calculation is deliberately slow to make it harder for others to guess your password.</li><li><strong>Conditional Handover</strong> locks the handover package with the Recipient’s public key using a hybrid of conventional and post-quantum algorithms (X25519 + ML-KEM-768). Only the private key the Recipient keeps can open it. This part uses publicly available, open-source cryptographic libraries.</li></ul>
+<ul><li><strong>Recovery maps</strong> use AES-256-GCM encryption. The key is derived from your Recovery Password using 300,000 iterations of PBKDF2-SHA-256. The calculation is deliberately slow to make it harder for others to guess your password.</li><li><strong>Designated Handover</strong> locks the handover package with the Recipient’s public key using a hybrid of conventional and post-quantum algorithms (X25519 + ML-KEM-768). Only the private key the Recipient keeps can open it. This part uses publicly available, open-source cryptographic libraries.</li></ul>
 <p>These are all publicly documented standard algorithms. We didn’t invent them.</p>
 <h2>Is there such a thing as “absolute security”?</h2>
 <p>No company can guarantee absolute security, and we won't claim to. Every internet company that offers services online has to guard against attacks on its website and tampering with its code. So do we.</p>
