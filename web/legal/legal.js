@@ -16,3 +16,17 @@ for (const article of document.querySelectorAll('main > article[lang]')) {
     link.setAttribute('href', `${path}${path.includes('?') ? '&' : '?'}lang=${target}${hash ? '#' + hash : ''}`);
   }
 }
+// SEO-CANON-01 (12-21): one canonical address per language (English = no ?lang, Chinese = ?lang=zh), so Google
+// does not see the default page and ?lang=en as duplicates with no chosen canonical.
+if (document.head && document.createElement) {
+  const page = `https://www.legavik.com${location.pathname}`;
+  const head = document.head;
+  head.querySelectorAll('link[rel="canonical"],link[hreflang]').forEach((node) => node.remove());
+  for (const [rel, lang, href] of [['canonical', null, choice === 'zh' ? `${page}?lang=zh` : page], ['alternate', 'zh', `${page}?lang=zh`], ['alternate', 'en-AU', page], ['alternate', 'x-default', page]]) {
+    const link = document.createElement('link');
+    link.rel = rel;
+    if (lang) link.hreflang = lang;
+    link.href = href;
+    head.append(link);
+  }
+}

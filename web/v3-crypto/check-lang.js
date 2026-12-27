@@ -1,2 +1,4 @@
 // CHECK-02 (20, 12-17): the self-check is English only, so /check opens in English unless ?lang= is given.
 (()=>{const url=new URL(location.href);if(!url.searchParams.has('lang')){url.searchParams.set('lang','en');location.replace(url.href);}})();
+// SEO-CANON-01: one canonical per language (en = ?lang=en, zh = ?lang=zh).
+(()=>{const url=new URL(location.href),lang=url.searchParams.get('lang');if(typeof document==='undefined'||!document.head)return;const page='https://www.legavik.com'+location.pathname;for(const[rel,code,href]of[['canonical',null,page+(lang==='zh'?'?lang=zh':'?lang=en')],['alternate','zh',page+'?lang=zh'],['alternate','en-AU',page+'?lang=en'],['alternate','x-default',page+'?lang=en']]){const link=document.createElement('link');link.rel=rel;if(code)link.hreflang=code;link.href=href;document.head.append(link);}})();
