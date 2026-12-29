@@ -1,0 +1,203 @@
+/* LEGAVIK create flow, Bato look (step 1).
+   Looks only: no field, copy, step or logic change.
+   Values from Bato's Part 4 frame (Figma 1051-2547, 12-23) and the homepage file home.css.
+   Palette: page #f9f5f0, panel #e9eceb, ink #253e3c, gold #b87d00, line #d5dbda. */
+:root{--bc-page:#f9f5f0;--bc-panel:#e9eceb;--bc-ink:#253e3c;--bc-ink2:#1a3f3c;--bc-muted:#5d6f6c;--bc-gold:#b87d00;--bc-line:#d5dbda;--bc-chip:#d3dfde;--bc-dark:#101c1c;--bc-r:20px}
+
+
+/* 1. Header = homepage header (Bato, 1440x88, #101c1c) */
+html body header.bh{position:sticky;top:0;z-index:40;background:var(--bc-dark);border:0;box-shadow:none;height:auto;padding:0}
+header.bh .bh-in{max-width:1440px;margin:0 auto;height:88px;padding:24px 56px;display:flex;align-items:center;gap:40px;background:transparent;border:0;position:static;backdrop-filter:none}
+header.bh .bh-logo{display:flex;align-items:center;gap:12px;flex:none;min-width:185px}
+header.bh .bh-logo .bh-wm{width:128px;height:22px}
+header.bh .bh-nav{flex:1;display:flex;align-items:center;justify-content:space-between;gap:40px;margin:0}
+header.bh .bh-links{display:flex;gap:16px}
+header.bh .bh-links a,header.bh .bh-sign{font-size:14px;font-weight:500;line-height:40px;color:rgba(225,243,233,.75);white-space:nowrap;text-decoration:none}
+header.bh .bh-actions{display:flex;align-items:center;gap:4px}
+header.bh .bh-cc{display:flex;align-items:center;gap:6px;padding:2px 12px;font-size:14px;font-weight:600;color:#e1f3e9;white-space:nowrap;text-decoration:none}
+header.bh .bh-rc{display:block;padding:2px;border-radius:12px;background:rgba(255,255,255,.03);text-decoration:none}
+header.bh .bh-rc span{display:block;padding:4px 12px;line-height:26px;border-radius:12px;border:1px solid rgba(80,158,152,.16);background:linear-gradient(90deg,#25534c,#101c1c);font-size:14px;font-weight:600;color:#e1f3e9;white-space:nowrap}
+header.bh .bh-sign{padding:0 12px}
+header.bh .bh-lang{display:flex;align-items:center;gap:4px;padding:8px 12px;color:#e1f3e9;line-height:19px;background:none;border:0;box-shadow:none}
+header.bh .bh-lang b{font-size:16px;font-weight:600;margin-right:4px}
+header.bh .lang-dd{position:relative}
+#site-header.bh .lang-menu{display:none;position:absolute;top:100%;right:0;width:160px;padding:5px;flex-direction:column;gap:4px;background:#0d221d;border:1px solid rgba(255,255,255,.1);border-radius:10px;z-index:40}
+#site-header.bh .lang-dd.open .lang-menu{display:flex}
+#site-header.bh .lang-menu button{background:none;border:0;box-shadow:none;height:43px;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:16px;font-weight:400;line-height:19px;color:#e1f3e9}
+#site-header.bh .lang-menu button[aria-pressed="true"]{background:rgba(255,255,255,.1);font-weight:600;text-decoration:none}
+header.bh .bh-burger,header.bh .mobile-customer-nav{display:none}
+
+/* Keep the creation layout out of updates, checkout, generation and downloads. */
+@scope (html:has(body:not(.secure-workspace) #app:is(
+  [data-view="guide"],[data-view="module-detail"],[data-view="accounts"],[data-view="conditions"],
+  [data-view="locations"],[data-view="instructions"],[data-view="assistants"],[data-view="message"],[data-view="review"]
+))) {
+html body{background:var(--bc-page)!important;color:var(--bc-ink);font-family:Inter,"SF Pro Display","PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+
+/* 2. Map bar + step bar (Bato: one light panel, dot above label, 2px rule under each step) */
+html body .map-context{background:transparent;border:0;max-width:1312px;margin:0 auto;padding:28px 0 8px;display:flex;justify-content:space-between;align-items:center}
+.map-context #app-home{background:none;border:0;box-shadow:none;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px;color:var(--bc-ink);font-size:14px;font-weight:600}
+.map-context #save-state{font-size:12px;font-weight:400;color:var(--bc-muted)}
+html body #flow-nav{position:sticky;top:88px;z-index:20;max-width:1312px;margin:0 auto 8px;padding:16px 16px 14px;background:var(--bc-panel);border:0;border-radius:16px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;justify-content:stretch;white-space:normal;overflow:visible}
+html body #flow-nav button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:0 0 10px;border:0;border-bottom:2px solid var(--bc-line);background:none;box-shadow:none;border-radius:0;color:var(--bc-ink);font-size:12px;font-weight:600;line-height:1.3;text-align:left;transform:none}
+html body #flow-nav button:before{content:attr(data-step);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;border:1px solid var(--bc-line);color:var(--bc-muted);font-size:11px;font-weight:600}
+html body #flow-nav button+button:after{display:none}
+html body #flow-nav button.complete{border-bottom-color:var(--bc-ink)}
+html body #flow-nav button.complete:before{content:"✓";background:var(--bc-ink);border-color:var(--bc-ink);color:#fff}
+html body #flow-nav button.active{color:var(--bc-gold);border-bottom-color:var(--bc-gold)}
+html body #flow-nav button.active:before{background:var(--bc-gold);border-color:var(--bc-gold);color:#fff}
+html body #flow-nav button:hover{background:none;transform:none}
+
+/* 3. Page column + heading (Bato: centred, gold kicker, Inter title) */
+html body main#app{width:min(880px,calc(100% - 40px));padding:48px 0 120px;background:transparent}
+html body main#app[data-view="guide"],html body main#app[data-view="module-detail"]{width:min(1312px,calc(100% - 40px))}
+main#app .module-heading,main#app .page-intro{max-width:none;text-align:center;margin:0 0 28px}
+main#app .eyebrow{color:var(--bc-gold);font-size:14px;font-weight:500;letter-spacing:0;text-transform:none}
+main#app,main#app *:not(code):not(pre){font-family:Inter,"SF Pro Display","PingFang SC","Noto Sans SC",sans-serif}
+main#app h1,main#app h2,main#app h3{font-family:Inter,"SF Pro Display","PingFang SC","Noto Sans SC",sans-serif;color:var(--bc-ink);letter-spacing:-.01em}
+main#app h1{font-size:40px;line-height:1.2;font-weight:500;margin:10px 0 12px}
+main#app h2{font-size:22px;font-weight:600}
+main#app p{color:var(--bc-ink)}
+main#app .module-operation-prompt{text-align:center;color:var(--bc-muted);font-size:15px;line-height:1.6;max-width:640px;margin:24px auto}
+
+/* 4. Safety banner (Bato: light panel + shield chip, not dark) */
+main#app .security-note{display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto;column-gap:16px;row-gap:4px;align-items:start;background:var(--bc-panel);color:var(--bc-ink);border:0;border-radius:16px;padding:20px 24px;margin:0 0 16px}
+main#app .security-note:before{content:"";grid-row:1/3;width:40px;height:40px;border-radius:50%;background:#d5dbd9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23253e3c'%3E%3Cpath d='M12 2 4 5v6c0 5 3.4 9.5 8 11 4.6-1.5 8-6 8-11V5l-8-3z'/%3E%3C/svg%3E") center/18px no-repeat}
+main#app .security-note strong{font-size:15px;font-weight:600;color:var(--bc-ink)}
+main#app .security-note span{font-size:13px;color:var(--bc-muted)}
+
+/* 5. "How to fill this in" (Bato: white row, book icon, gold + ) */
+main#app details.module-instructions{background:#fff;border:0;border-radius:16px;box-shadow:none;margin:0 0 16px;padding:0}
+main#app details.module-instructions>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:20px 24px;font-size:15px;font-weight:600;color:var(--bc-ink);cursor:pointer}
+main#app details.module-instructions>summary::-webkit-details-marker{display:none}
+main#app details.module-instructions>summary:before{content:"";width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23253e3c' stroke-width='2'%3E%3Cpath d='M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z'/%3E%3C/svg%3E") center/contain no-repeat}
+main#app details.module-instructions>summary:after{content:"+";margin-left:auto;color:var(--bc-gold);font-size:20px;font-weight:400}
+main#app details.module-instructions[open]>summary:after{content:"×"}
+main#app details.module-instructions[open]{background:var(--bc-panel);padding:0 12px 12px}
+main#app details.module-instructions[open]>div{display:grid;gap:12px}
+main#app .module-guidance-topic{background:#fff;border:0;border-radius:12px;padding:16px 18px;box-shadow:none}
+main#app .module-guidance-sequence .module-guidance-topic{background:#f4f6f5}
+main#app .module-guidance-topic h3{font-size:14px;font-weight:600;margin:0 0 6px}
+
+/* 6. Cards: catalog, account fieldsets, panels (white, 20px radius, no shadow) */
+main#app .card,main#app fieldset{background:#fff;border:1px solid #eef0ef;border-radius:var(--bc-r);box-shadow:none;padding:28px 32px;margin:0 0 16px}
+main#app fieldset legend{float:left;width:100%;margin:0 0 18px;padding:0;background:none;color:var(--bc-ink);font-size:18px;font-weight:600;border-radius:0}
+main#app fieldset legend+*{clear:both}
+main#app .field{font-size:13px;font-weight:600;color:var(--bc-ink);gap:8px;margin:0 0 18px}
+main#app input:not([type=checkbox]):not([type=radio]),main#app select,main#app textarea{border:1px solid var(--bc-line);border-radius:12px;background:#fff;color:var(--bc-ink);padding:12px 14px;font-size:14px;box-shadow:none}
+main#app textarea{min-height:104px}
+main#app input:focus,main#app select:focus,main#app textarea:focus{outline:2px solid #8fb5ad;outline-offset:1px;border-color:#8fb5ad}
+main#app .choice{border:1px solid var(--bc-line);border-radius:12px;background:#fff}
+html body main#app .catalog-category-row>button.secondary,html body main#app .catalog-category-row>button,html body main#app .catalog-choice{background:#fff!important;border:1px solid var(--bc-line)!important;border-radius:14px!important;box-shadow:none!important;color:var(--bc-ink)!important}
+html body main#app .catalog-category-row>button.active{border-color:var(--bc-ink)!important}
+main#app .catalog-category-row>button b{color:var(--bc-gold)}
+html body main#app .catalog-choice.selected{background:#eef3f1!important;border-color:var(--bc-ink)!important}
+main#app .catalog-check{background:var(--bc-ink);color:#fff}
+main#app .selected-summary span{background:var(--bc-chip);color:var(--bc-ink)}
+
+/* 7. Extra attachments (Bato: grey panel, icon chip, white template row) */
+main#app .module-attachment-zone{background:var(--bc-panel);border:0;border-radius:var(--bc-r);padding:24px;box-shadow:none;margin:24px 0 16px}
+main#app .module-attachment-zone>div{display:block}
+main#app .module-attachment-zone h2{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:600;margin:0 0 12px}
+main#app .module-attachment-zone h2:before{content:"";flex:none;width:36px;height:36px;border-radius:50%;background:#d5dbd9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23253e3c' stroke-width='2'%3E%3Cpath d='m21 12-8.5 8.5a6 6 0 0 1-8.5-8.5L12.5 3.5a4 4 0 0 1 5.7 5.7L9.6 17.8a2 2 0 0 1-2.8-2.8L15 6.8'/%3E%3C/svg%3E") center/16px no-repeat}
+main#app .module-attachment-zone p{font-size:13px;line-height:1.6;color:var(--bc-ink);max-width:none}
+main#app .module-template-tools{display:flex;flex-direction:column;align-items:stretch;gap:0;margin-top:16px;border-top:1px solid var(--bc-line);padding-top:16px}
+main#app .module-template-menu>summary{display:block;background:#fff;border-radius:12px;padding:16px 18px;font-size:14px;font-weight:600;color:var(--bc-ink);text-decoration:none;list-style:none}
+main#app .module-template-panel{background:#fff;border-radius:0 0 12px 12px;margin-top:-6px;padding:6px 18px 16px}
+main#app .module-guidance-link{display:flex;justify-content:space-between;align-items:center;width:100%;background:none!important;border:0!important;border-bottom:1px solid var(--bc-line)!important;border-radius:0!important;box-shadow:none!important;padding:16px 18px!important;color:var(--bc-ink)!important;font-size:14px;font-weight:600;text-decoration:none;text-align:left}
+main#app .attachment-guidance-more>summary{font-size:13px;font-weight:600;color:var(--bc-ink);text-decoration:underline;margin-top:12px}
+
+/* 8. Buttons + sticky action bar (Bato: white bar, grey secondary, #253e3c primary) */
+main#app button,main#app .button{border-radius:12px;box-shadow:none;font-weight:600;font-size:14px}
+main#app #module-continue,main#app .actions>button:not(.secondary):not(.quiet):not(.danger),main#app .sticky-actions>button:not(.secondary){background:var(--bc-ink)!important;color:#fff!important;border-color:var(--bc-ink)!important}
+main#app button.secondary,main#app button.quiet{background:var(--bc-panel)!important;color:var(--bc-ink)!important;border-color:var(--bc-panel)!important}
+main#app .sticky-actions{background:#fff;border:0;border-radius:16px;box-shadow:0 8px 28px rgba(16,28,28,.08);padding:8px;gap:8px;bottom:16px}
+main#app .sticky-actions #module-previous:before{content:"← "}
+main#app .sticky-actions #module-attachments:before{content:"+ "}
+main#app .sticky-actions #module-continue:after{content:" →"}
+main#app .sticky-actions .autosave-copy{font-size:11px;color:var(--bc-muted)}
+
+/* 9. Check and improve (review) */
+main#app[data-view="review"] .module-heading,main#app[data-view="review"]>section:first-child{text-align:center}
+main#app .review-summary,main#app .readiness-panel{background:#fff;border-radius:var(--bc-r);border:0}
+
+/* 10. Guide page (same copy; Bato hero + light sections; fixes the 1440 title overflow) */
+main#app .recovery-guide-page{color:var(--bc-ink)}
+main#app .guide-intro{background:var(--bc-dark) url(../assets/home-v2/bg-hero-d.webp) center/cover no-repeat;border-radius:24px;padding:72px 64px;color:#e1f3e9;overflow:hidden}
+main#app .guide-intro .eyebrow{color:#d8b35a}
+main#app .guide-intro h1{color:#fff;font-size:48px;line-height:1.15;font-weight:500;max-width:980px;white-space:normal;overflow-wrap:anywhere}
+main#app .guide-intro h1 span{display:block;white-space:normal}
+main#app .guide-intro p{color:rgba(225,243,233,.8)}
+main#app .guide-intro .guide-top-cta,main#app .guide-start,main#app [id^="guide-start"]{background:#e1f3e9!important;color:var(--bc-dark)!important;border:0!important;border-radius:12px!important;box-shadow:none!important}
+main#app .guide-definition,main#app .guide-modules-overview{padding:64px 0 0}
+main#app .guide-definition h2,main#app .guide-modules-overview h2{font-size:40px;font-weight:500}
+main#app .guide-path{background:var(--bc-panel);border-radius:16px;padding:20px 24px;border:0!important}
+main#app .guide-path:before,main#app .guide-path:after{display:none!important}
+main#app .guide-path small{color:var(--bc-gold)}
+main#app .guide-modules-overview details,main#app .guide-modules-overview article{border-color:var(--bc-line)}
+
+/* 11. Footer note */
+html body>footer{background:var(--bc-dark);color:rgba(225,243,233,.6);border:0}
+
+/* 12. Part 1/2 confirm box (CONFIRM-12 copy, Bato look). Desktop: centred card on a dark veil. Mobile (<=640px): bottom sheet, buttons fixed at the bottom. */
+/* #1319 uses a native modal and adjacent name/list pairs. */
+#overlay-root #module-confirm::backdrop{background:rgba(16,28,28,.55)}
+#overlay-root #module-confirm{width:min(640px,calc(100% - 48px));max-height:calc(100dvh - 48px);padding:0;background:#fff;border-radius:24px;box-shadow:0 24px 64px rgba(16,28,28,.25);font-family:Inter,"SF Pro Display","PingFang SC","Noto Sans SC",sans-serif;color:var(--bc-ink)}
+#overlay-root #module-confirm .content{padding:32px 32px 8px;overflow:auto}
+#overlay-root #module-confirm h2{font-size:24px;line-height:1.25;font-weight:600;margin:0 0 10px;color:var(--bc-ink)}
+#overlay-root #module-confirm #module-confirm-body{font-size:14px;line-height:1.6;color:var(--bc-muted);margin:0 0 16px}
+#overlay-root #module-confirm .count{display:inline-block;color:inherit;background:var(--bc-chip);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600;margin:0 0 16px}
+#overlay-root #module-confirm ol{display:grid;gap:8px}
+#overlay-root #module-confirm li{margin:0;border:0;background:var(--bc-panel);color:inherit;border-radius:14px;padding:14px 16px;font-size:15px;font-weight:600}
+#overlay-root #module-confirm li span{color:var(--bc-muted);font-weight:500;margin-right:8px}
+#overlay-root #module-confirm .name{background:var(--bc-panel);border-radius:14px 14px 0 0;padding:14px 16px 8px;font-size:13px;font-weight:600;color:#101c1c;margin:0}
+#overlay-root #module-confirm .conditions ol{background:var(--bc-panel);border-radius:0 0 14px 14px;padding:0 16px 14px;margin-bottom:8px;gap:6px}
+#overlay-root #module-confirm .conditions li{align-items:start;background:#fff;border-radius:10px;padding:10px 12px;font-weight:400}
+#overlay-root #module-confirm .conditions span{margin:0;font-size:14px;font-weight:400}
+#overlay-root #module-confirm .buttons{margin:0;flex-shrink:0;padding:16px 24px 24px;border-top:1px solid #eef0ef;background:#fff}
+#overlay-root #module-confirm button{background:var(--bc-ink);color:#fff;border-radius:12px;padding:12px 18px;font-size:14px;font-weight:600;border:1px solid var(--bc-ink)}
+#overlay-root #module-confirm #module-confirm-back{background:var(--bc-chip);color:var(--bc-ink)}
+@media(max-width:640px){
+ #overlay-root #module-confirm{width:100%;height:auto;max-height:calc(100dvh - 40px);border-radius:20px 20px 0 0}
+ #overlay-root #module-confirm .content{padding:24px 18px 8px}
+ #overlay-root #module-confirm .buttons{padding:12px 16px 20px}
+ #overlay-root #module-confirm button{width:100%}
+}
+
+/* 13. Narrow screens (full mobile design comes in step 2 with Bato's 390 frames; here: no overflow, same homepage header behaviour) */
+@media(max-width:1279px){header.bh .bh-in{padding:24px 32px}header.bh .bh-nav{gap:24px}header.bh .bh-links{gap:12px}html body .map-context,html body #flow-nav{margin-left:20px;margin-right:20px}}
+@media(max-width:1100px){header.bh .bh-nav{display:none}header.bh .bh-burger{display:block;margin-left:auto;background:none;border:0;box-shadow:none}header.bh .bh-burger .i-close{display:none}}
+@media(max-width:767px){
+ header.bh .bh-in{height:72px;padding:24px 20px;gap:0;justify-content:space-between}
+ header.bh .bh-logo{min-width:0;gap:9px}header.bh .bh-logo>img:first-child{width:24px;height:24px}header.bh .bh-logo .bh-wm{width:96px;height:16.5px}
+ html body #flow-nav{top:72px;display:flex;overflow-x:auto;gap:8px;padding:12px}
+ html body #flow-nav button{flex:0 0 auto;font-size:0;gap:0;padding-bottom:8px;width:44px;align-items:center}
+ html body #flow-nav button.active{font-size:12px;width:auto;max-width:180px;align-items:flex-start}
+ html body main#app{padding-top:28px}
+ main#app h1{font-size:30px}
+ main#app .card,main#app fieldset{padding:20px 18px}
+ main#app .guide-intro{padding:40px 22px;border-radius:20px}main#app .guide-intro h1{font-size:32px}
+ main#app .guide-definition h2,main#app .guide-modules-overview h2{font-size:28px}
+ main#app .catalog,main#app .catalog.card{padding:18px 14px}main#app .catalog-category-row,main#app .catalog-category-row>button{min-width:0;max-width:100%;box-sizing:border-box}main#app .catalog-grid{grid-template-columns:1fr}main#app .catalog-tabs,main#app .catalog-accordion{display:block;overflow:visible}main#app .catalog-category-row{width:100%}main#app .catalog-expanded,main#app .catalog-expanded *{min-width:0;max-width:100%;box-sizing:border-box}
+ main#app .sticky-actions{flex-wrap:wrap}main#app .sticky-actions .autosave-copy{display:none}
+}
+
+}
+
+/* 14. 10 review 12-25: create pages keep only logo, Customer Centre and language (nav links would drop unsaved input); guide title balanced, more space below it */
+header.bh .bh-links,header.bh .bh-rc,header.bh .bh-sign{display:none!important}
+header.bh .bh-nav{justify-content:flex-end}
+/* Compact creation header has no burger menu. */
+#site-header.bh .bh-nav{display:flex}
+@media(max-width:767px){
+ #site-header.bh .bh-in{height:72px;padding:0 16px;gap:0}
+ #site-header.bh .bh-logo{min-width:0;gap:9px}
+ #site-header.bh .bh-logo>img:first-child{width:24px;height:24px}
+ #site-header.bh .bh-logo .bh-wm{width:96px;height:16.5px}
+ #site-header.bh .bh-cc,#site-header.bh .bh-lang{padding:8px 4px}
+ #site-header.bh .bh-cc img{display:none}
+}
+@media(max-width:370px){#site-header.bh .bh-wm{display:none}}
+main#app .guide-intro h1,main#app .guide-intro h1 span{text-wrap:balance}
+main#app .guide-intro h1{margin-bottom:28px}
+main#app .guide-intro .guide-lead{margin-top:0}
