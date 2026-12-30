@@ -1,0 +1,21 @@
+/* WEB-PAY-11. Keep the existing amounts, disclosures and renewal checkbox. */
+.qa-first-purchase>h2{font-size:28px;font-weight:600;color:#12362C;margin:0 0 18px;letter-spacing:-.01em}
+.qa-first-purchase [data-region-help],
+.qa-first-purchase [data-region-sanctions],
+.qa-first-purchase [data-region-tax-hold]{display:block;margin:6px 0 0;color:#52645C;font-size:13px;line-height:1.6}
+.qa-first-purchase [data-purchase-price]{padding:16px 20px;border:1px solid #E4ECE6;border-radius:16px;background:#F2F8F4;color:#12362C;line-height:1.6}
+.qa-first-purchase [data-purchase-price] strong{margin-top:6px}
+.qa-first-purchase [data-renewal-optin]{margin:24px 0 8px;padding:20px 22px;min-width:0;border:1px solid #E4ECE6;border-radius:16px;background:#F2F8F4}
+.qa-first-purchase [data-renewal-optin] legend{color:#12362C;font-size:17px;font-weight:600}
+.qa-first-purchase [data-renewal-optin] label{display:flex;align-items:flex-start;gap:12px;margin:0;padding:15px 17px;border:1px solid #C9DCCF;border-radius:10px;background:#fff;cursor:pointer;font-weight:600;color:#12362C}
+.qa-first-purchase [data-renewal-optin] label:has(:checked){border-color:#12362C;background:#EEF5F0}
+.qa-first-purchase [data-renewal-checkbox]{flex:0 0 18px;width:18px;height:18px;min-height:0;margin:2px 0 0;padding:0;accent-color:#12362C}
+.qa-first-purchase [data-renewal-optin] p{font-size:13px;color:#52645C;margin:8px 0 0;line-height:1.6}
+.qa-first-purchase [data-purchase-pay]:disabled{background:#E1EEE5!important;border-color:#E1EEE5!important;color:#52645C!important;opacity:1!important}
+.qa-first-purchase [data-purchase-back]{border:1px solid #12362C!important;color:#12362C!important}
+@media(max-width:640px){
+ .qa-first-purchase [data-purchase-pay],.qa-first-purchase [data-purchase-back]{display:block!important;width:100%!important;margin:0 0 12px!important;box-sizing:border-box}
+ .qa-first-purchase .legal-consent{line-height:1.6}
+ .qa-first-purchase [data-renewal-optin]{padding:14px}
+ .qa-first-purchase>h2{font-size:clamp(19px,6vw,28px)}
+}
