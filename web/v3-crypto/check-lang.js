@@ -1,4 +1,24 @@
-// CHECK-02 (20, 12-17): the self-check is English only, so /check opens in English unless ?lang= is given.
-(()=>{const url=new URL(location.href);if(!url.searchParams.has('lang')){url.searchParams.set('lang','en');location.replace(url.href);}})();
-// SEO-CANON-01: one canonical per language (en = ?lang=en, zh = ?lang=zh).
-(()=>{const url=new URL(location.href),lang=url.searchParams.get('lang');if(typeof document==='undefined'||!document.head)return;const page='https://www.legavik.com'+location.pathname;for(const[rel,code,href]of[['canonical',null,page+(lang==='zh'?'?lang=zh':'?lang=en')],['alternate','zh',page+'?lang=zh'],['alternate','en-AU',page+'?lang=en'],['alternate','x-default',page+'?lang=en']]){const link=document.createElement('link');link.rel=rel;if(code)link.hreflang=code;link.href=href;document.head.append(link);}})();
+// URL first, then the language cookie, then English. Avoid a second page load.
+(()=>{
+ const url=new URL(location.href);
+ if(!url.searchParams.has('lang')){
+  let zh=false;
+  try{zh=/(?:^|; *)legavik_lang=zh(?:;|$)/.test(document.cookie);}catch{}
+  url.searchParams.set('lang',zh?'zh':'en');
+  history.replaceState(history.state,'',url.href);
+ }
+ // SEO-CANON-01
+ if(!document.head)return;
+ const page='https://www.legavik.com'+location.pathname+'?lang=';
+ const lang=url.searchParams.get('lang')==='zh'?'zh':'en';
+ for(const [rel,code,value] of [
+  ['canonical',null,lang],['alternate','zh','zh'],
+  ['alternate','en-AU','en'],['alternate','x-default','en']
+ ]){
+  const link=document.createElement('link');
+  link.rel=rel;
+  if(code)link.hreflang=code;
+  link.href=page+value;
+  document.head.append(link);
+ }
+})();
