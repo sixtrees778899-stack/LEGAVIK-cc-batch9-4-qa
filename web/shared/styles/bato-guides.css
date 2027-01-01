@@ -34,7 +34,9 @@
 #main .guide .hb-fact{position:relative}
 #main .guide-number{position:absolute;top:42px;right:30px;color:#efac1d}
 #main .guide-principles{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:start}
-#main .guide-index{position:sticky;top:96px}
+#main .guide-index{position:static}
+#main .guide-index h2 span{display:block}
+#main .guide-security:lang(en) h1 span{display:block}
 #main .guide-index ol, #main .guide-rows{border-top:var(--guide-line)}
 #main .guide-index ol{margin-top:40px;list-style:none}
 #main .guide-index a{display:flex;gap:10px;padding:14px 0;border-bottom:var(--guide-line);font-size:16px;font-weight:500}
@@ -74,7 +76,6 @@
   #main .guide .hb-hero-copy{width:100%;max-width:760px;margin:auto}
   #main .guide-art{height:420px;min-height:0}
   #main .guide-principles, #main .guide-flow, #main .guide-route ol{grid-template-columns:1fr;grid-auto-flow:row}
-  #main .guide-index{position:static}
   #main .guide-arrow img{transform:rotate(90deg)}
   #main .guide-route li+li:before{left:calc(50% - 8px);top:-33px;transform:rotate(90deg)}
 }
@@ -100,3 +101,32 @@
 @media(min-width:1200px){
   #main .guide .hb-hero-copy{max-width:calc(100% - 64px)}
 }
+
+/* Security & privacy, both release environments */
+body:has(#main .guide-security) :is(#site-header.bh,#site-footer .hb-foot){background:#132820}
+#main .guide-security .guide-art{
+  border-radius:0;
+  box-shadow:none;
+  --fade:linear-gradient(90deg,transparent,#000 28%,#000 84%,transparent),
+         linear-gradient(transparent,#000 16%,#000 70%,transparent);
+  -webkit-mask-image:var(--fade);
+  -webkit-mask-composite:source-in;
+  mask-image:var(--fade);
+  mask-composite:intersect;
+}
+#main .guide-security .btn-primary .bp-in{padding:3px 20px 3px 3px;background:linear-gradient(100deg,#67F2C1,#24DB78)!important;color:#063126!important;border-color:transparent!important}
+#main .guide-security .btn-primary .bp-in .bp-ic{filter:brightness(.55)}
+/* placement A: encryption & privacy Q&A group (uses home.css .faq details look) */
+#encryption-faq{border-top:1px solid rgba(0,0,0,.06)}
+#encryption-faq .hb-head{max-width:860px;margin-left:auto;margin-right:auto}
+#encryption-faq .enc-list{max-width:860px;margin:40px auto 0}
+#encryption-faq details{padding:14px 0}
+#encryption-faq summary{font-size:18px;line-height:28px}
+#encryption-faq details[open] summary{font-size:18px}
+#encryption-faq .enc-a{padding:4px 40px 8px 0;color:rgba(26,63,60,.85);font-size:16px;line-height:26px}
+#encryption-faq .enc-a p{margin-top:10px;font-size:16px;line-height:26px}
+.enc-a b{color:#1a3f3c}
+#encryption-faq .enc-a ul{margin:10px 0 0;padding-left:20px}
+#encryption-faq .enc-a li{margin:6px 0}
+@media (max-width:767px){#encryption-faq .enc-list{margin-top:28px}#encryption-faq summary{font-size:16px;line-height:24px}#encryption-faq details[open] summary{font-size:16px}#encryption-faq .enc-a{padding-right:0;font-size:15px;line-height:24px}#encryption-faq .enc-a p{font-size:15px;line-height:24px}}
+.enc-a a.enc-ref{color:#253e3c;text-decoration:underline;text-underline-offset:3px}
