@@ -1,4 +1,4 @@
-import{a as Ve,b as je,c as bt,d as wt,e as H,f as J,g as be,h as oe,i as U,j as K,k as P,l as w,m as $e,n as b}from"./modules/chunk-AK6E2QJ7.legavik-main-de7eccab4d64-qa-20270102-1.bundle.js";import{a as kt}from"./modules/chunk-XRYYQD6M.legavik-main-de7eccab4d64-qa-20270102-1.bundle.js";function Et(e,t,o,r,s){return`<section class="hb-hero"><div class="hb-wrap hb-hero-in">
+import{a as Ve,b as je,c as bt,d as wt,e as H,f as J,g as be,h as oe,i as U,j as K,k as P,l as w,m as $e,n as b}from"./modules/chunk-DLANJNG3.legavik-main-de7eccab4d64-qa-20270102-1.bundle.js";import{a as kt}from"./modules/chunk-JHQFIHW5.legavik-main-de7eccab4d64-qa-20270102-1.bundle.js";function Et(e,t,o,r,s){return`<section class="hb-hero"><div class="hb-wrap hb-hero-in">
       <div class="hb-hero-copy">
         <p class="hb-pill">${e}</p>
         <h1>${t}</h1>

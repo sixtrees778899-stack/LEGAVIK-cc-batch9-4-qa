@@ -1,4 +1,4 @@
-// ../../../../../../private/tmp/legavik-environment-build-1xp28G/src/shared/public-deployment.js
+// ../../../../../../private/tmp/legavik-environment-build-YDGnng/src/shared/public-deployment.js
 function publicDeployment(config, location) {
   const d = config?.deployment;
   if (!d || !["qa", "production"].includes(d.environment) || !["test", "live"].includes(d.stripeMode)) return null;
@@ -19,7 +19,7 @@ function publicDeployment(config, location) {
   }
 }
 
-// ../../../../../../private/tmp/legavik-environment-build-1xp28G/web/support/crisp-loader.js
+// ../../../../../../private/tmp/legavik-environment-build-YDGnng/web/support/crisp-loader.js
 var WELCOME = "\u4F60\u597D\uFF0C\u8FD9\u91CC\u662F LEGAVIK \u5BA2\u670D\u3002AI \u5BA2\u670D\u5168\u5929 24 \u5C0F\u65F6\u5728\u7EBF\uFF0C\u8BF7\u76F4\u63A5\u8F93\u5165\u4F60\u7684\u95EE\u9898\u3002\u8BF7\u52FF\u5728\u804A\u5929\u4E2D\u53D1\u9001\u52A9\u8BB0\u8BCD\u3001\u79C1\u94A5\u3001\u6062\u590D\u5BC6\u7801\u6216\u6062\u590D\u94A5\u5319\uFF08Recovery Kit\uFF09\u5185\u5BB9\uFF0C\u6211\u4EEC\u7684\u5DE5\u4F5C\u4EBA\u5458\u6C38\u8FDC\u4E0D\u4F1A\u5411\u4F60\u7D22\u53D6\u8FD9\u4E9B\u4FE1\u606F\u3002";
 var WELCOME_EN = "Hi, this is LEGAVIK support. Our AI assistant is available 24/7, so just type your question. Please never send seed phrases, private keys, your Recovery Password or the contents of your Recovery Kit in this chat. Our team will never ask you for them.";
 function crispLocale(doc, location = doc?.defaultView?.location) {
