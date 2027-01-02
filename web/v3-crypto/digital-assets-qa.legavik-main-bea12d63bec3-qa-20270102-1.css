@@ -1,0 +1,87 @@
+/* WEB-DA-02. Match the existing header gutters without overriding the header. */
+#main .guide-assets{--guide-line:1px solid rgba(16,28,28,.1);--edge:56px;overflow-wrap:anywhere}
+#main .guide-assets .hb-wrap{padding-inline:var(--edge)}
+@media(max-width:1439px){#main .guide-assets{--edge:32px}}
+@media(min-width:1180px) and (max-width:1379px){#main .guide-assets:lang(en){--edge:24px}}
+@media(max-width:1179px){#main .guide-assets:lang(en){--edge:30px}}
+@media(max-width:1100px){#main .guide-assets{--edge:30px}}
+
+#main .guide-assets .hb-hero-in{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;align-items:center;min-height:0;padding-block:56px}
+#main .guide-assets .hb-hero-copy{min-width:0}
+#main .guide-assets .hb-hero p{max-width:600px;width:auto}
+#main .guide-assets .hb-hero-body+.hb-hero-body{margin-top:16px}
+#main .guide-assets h1{line-break:strict}
+#main .guide-assets :is(h1,h2){text-wrap:balance}
+#main .guide-assets .hb-light:not(.hb-about,.hb-cta-sec)+.hb-light:not(.hb-about,.hb-cta-sec){padding-top:0}
+#main .guide-assets .guide-grid.lv4{grid-template-columns:repeat(4,minmax(0,1fr))}
+#main .guide-assets .guide-map,#main .guide-assets .hb-btn-in{background:linear-gradient(90deg,#2B6553,#12362C)}
+#main .guide-assets .hb-note{width:auto;max-width:648px;background:#E1EEE5}
+#main .guide-assets .hb-about li{background:#E1EEE5;color:#12362C}
+#main .guide-assets .hb-ic56{background:#CFE4D6;color:#12362C}
+#main .guide-assets .hb-cta h2{max-width:100%}
+#main .guide-assets .hb-cta .hb-tlink{margin-top:24px}
+#main .guide-assets .hb-btn-in{white-space:normal}
+#main .guide-assets .hb-btn-ic{flex:none}
+#main .guide-assets .guide-photo{height:auto}
+@media(min-width:1024px){
+  #main .guide-assets .hb-hero-in{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:80px;min-height:692px;padding-block:72px}
+}
+@media(min-width:768px){
+  #main .guide-assets :is(h1,h2,h3){word-break:keep-all;overflow-wrap:break-word}
+}
+@media(max-width:1023px){
+  #main .guide-assets .guide-grid.lv4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #main .guide-assets .hb-hero-copy{max-width:760px;margin-inline:auto}
+}
+@media(max-width:767px){
+  #main .guide-assets .hb-hero-in{padding-block:40px;gap:24px}
+  #main .guide-assets .hb-hero-copy{max-width:350px}
+}
+@media(max-width:640px){
+  #main .guide-assets .guide-grid.lv4{grid-template-columns:1fr}
+  #main .guide-assets .hb-hero h1{font-size:34px;line-height:1.25}
+}
+
+.guide-assets .dz{position:relative;width:min(100%,560px);aspect-ratio:560/520;margin:0 auto;container-type:inline-size;justify-self:center}
+.dz-glow{position:absolute;left:8%;top:22%;width:70%;height:70%;border-radius:50%;background:radial-gradient(closest-side,rgba(232,201,140,.22),rgba(189,163,126,.08) 55%,transparent);pointer-events:none}
+.dz-floor{position:absolute;left:6%;right:4%;bottom:2%;height:12%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.42),transparent);filter:blur(6px);pointer-events:none}
+.dz-card{all:unset;box-sizing:border-box;position:absolute;width:36%;height:58%;border-radius:4.2cqw;cursor:pointer;
+ background:linear-gradient(155deg,rgba(214,238,226,.20),rgba(214,238,226,.05) 45%,rgba(18,54,44,.30));
+ border:1px solid rgba(159,208,188,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.03),0 2.5cqw 6cqw rgba(0,0,0,.42);
+ backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#D6EEE2;
+ transform:translate(0,0) rotate(var(--r));transform-origin:50% 100%;transition:transform .24s cubic-bezier(.2,.7,.2,1),background .24s,border-color .24s,box-shadow .24s,color .24s}
+.dz-c0{left:5%;top:34%;--r:-8deg;z-index:4;background:linear-gradient(155deg,rgba(233,217,180,.30),rgba(189,163,126,.10) 45%,rgba(18,54,44,.35));border-color:rgba(226,206,159,.70);color:#E8D4A6}
+.dz-c1{left:21%;top:25%;--r:-2.5deg;z-index:3}
+.dz-c2{left:37%;top:16%;--r:3deg;z-index:2}
+.dz-c3{left:53%;top:7%;--r:8.5deg;z-index:1}
+.dz-tab{position:absolute;top:-3.2%;left:12%;width:30%;height:6%;border-radius:1.6cqw 1.6cqw 0 0;background:inherit;border:inherit;border-bottom:0;opacity:.9}
+.dz-ic{position:absolute;top:7%;right:9%;width:13cqw;height:13cqw;max-width:72px;max-height:72px;display:grid;place-items:center;border-radius:50%;background:rgba(214,238,226,.10);box-shadow:inset 0 0 0 1px rgba(214,238,226,.18)}
+.dz-c0 .dz-ic{left:9%;right:auto;background:rgba(232,201,140,.16);box-shadow:inset 0 0 0 1px rgba(232,201,140,.4),0 0 4cqw rgba(232,201,140,.25)}
+.dz-ic svg{width:56%;height:56%}
+.dz-lines{position:absolute;left:12%;right:12%;top:40%;display:grid;gap:3.2cqw}
+.dz-lines i{display:block;height:1.4px;background:currentColor;opacity:.28;border-radius:2px}
+.dz-lines i:nth-child(2){width:78%}.dz-lines i:nth-child(3){width:88%}.dz-lines i:nth-child(4){width:62%}
+.dz-name{position:absolute;left:10%;right:10%;bottom:8%;display:grid;gap:.6cqw;opacity:0;transform:translateY(1.5cqw);transition:opacity .22s,transform .22s}
+.dz-name b{font:600 max(13px,3cqw)/1.3 Inter,"PingFang SC","Noto Sans SC",system-ui,sans-serif;color:#F4E7C6;word-break:keep-all;overflow-wrap:anywhere}
+/* 触动：抬起、变金色、显示类名 */
+.dz-card.on{z-index:9;transform:translate(0,-7%) rotate(0deg) scale(1.05);color:#F1DDAF;border-color:rgba(236,214,163,.95);
+ background:linear-gradient(155deg,rgba(240,222,180,.38),rgba(189,163,126,.16) 50%,rgba(18,54,44,.55));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 1px rgba(236,214,163,.25),0 0 7cqw rgba(232,201,140,.35),0 4cqw 9cqw rgba(0,0,0,.5)}
+.dz-card.on .dz-ic{background:rgba(232,201,140,.2);box-shadow:inset 0 0 0 1px rgba(232,201,140,.55),0 0 5cqw rgba(232,201,140,.35)}
+.dz-card.on .dz-name{opacity:1;transform:none}
+.dz.has-on .dz-card:not(.on){opacity:.72}
+.dz-card:focus-visible{outline:2px solid #E8C98C;outline-offset:3px}
+/* 手机和平板：整组收进正文左右边距内，抬起时也不出界 */
+@media (max-width:1023px){
+ .dz-card{width:34%;height:55%}
+ .dz-c0{left:10%;top:36%}.dz-c1{left:25%;top:27%}.dz-c2{left:40%;top:18%}.dz-c3{left:54%;top:9%}
+ .dz-card.on{transform:translate(0,-6%) rotate(0deg) scale(1.03)}
+}
+
+@media(max-width:1023px){
+  .guide-assets .dz{margin-top:24px;width:min(100%,460px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .guide-assets .dz-card,.guide-assets .dz-name{transition:none}
+  .guide-assets .dz-card.on{transform:rotate(var(--r))}
+}
