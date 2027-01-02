@@ -1,0 +1,116 @@
+/* KB-01 · Bato knowledge landing page. Keep article and search views independent. */
+body:has(.knowledge-page) :is(#site-header.bh,#site-footer,.hb-foot){background:#132820}
+#main .knowledge-page{--kb-edge:64px;--kb-line:1px solid rgba(16,28,28,.1);overflow-wrap:anywhere}
+#main .knowledge-page :is(.lv-wrap,.knowledge-hero>div){
+  width:100%;max-width:1440px;margin-inline:auto;padding-inline:var(--kb-edge);
+}
+#main .knowledge-page .knowledge-hero{
+  min-height:0;grid-template-columns:minmax(0,1fr);padding:96px 0;
+  background:#0c201c url(../../assets/home-v2/bg-sec-d.webp) center/cover no-repeat;
+  text-align:center;color:#e1f3e9;
+}
+#main .knowledge-page .knowledge-hero::after{content:none}
+#main .knowledge-page .knowledge-hero .kicker{
+  width:fit-content;margin:0 auto;padding:12px 20px;border-radius:100px;color:rgba(239,172,29,.75)!important;
+  background:linear-gradient(90deg,rgba(214,238,226,.08),rgba(214,238,226,.04));
+}
+#main .knowledge-page .knowledge-hero h1{margin:24px auto 0;font-size:72px}
+#main .knowledge-page .knowledge-hero>div>p:not(.kicker){
+  margin:24px auto 0;max-width:648px;color:rgba(225,243,233,.75);font:18px/normal var(--lv-sans);
+}
+#main .knowledge-page:lang(zh) .knowledge-hero p{text-wrap:balance}
+#main .knowledge-page .knowledge-search{
+  width:min(760px,100%);grid-template-columns:auto minmax(0,1fr) auto;margin:40px auto 0;gap:12px;padding:6px 6px 6px 20px;
+  border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(80,158,152,.16);box-shadow:none;
+}
+#main .knowledge-page .knowledge-search:focus-within{outline:2px solid #50ae96}
+#main .knowledge-page .knowledge-search>span,#main .knowledge-page .knowledge-search input::placeholder{color:rgba(225,243,233,.6)}
+#main .knowledge-page .knowledge-search input{min-width:0;min-height:43px;color:#e1f3e9}
+#main .knowledge-page .knowledge-search button{
+  grid-column:auto;width:auto;padding:12px 20px;min-height:0;border-radius:12px;border:1px solid rgba(80,158,152,.16);
+  background:linear-gradient(90deg,#25534c,#101c1c);color:#f0f2f0;font:600 16px/19px var(--lv-sans);
+}
+#main .knowledge-page .knowledge-quick{max-width:none;margin:24px auto 0;justify-content:center;gap:8px}
+#main .knowledge-page .knowledge-quick button{
+  padding:8px 14px;border-radius:100px;border-color:rgba(80,158,152,.16);background:transparent;
+  font:16px/19px var(--lv-sans);color:rgba(225,243,233,.85);
+}
+#main .knowledge-page .knowledge-hero-help{margin-top:32px;color:#e1f3e9;font:500 16px/19px var(--lv-sans)}
+#main .knowledge-page .knowledge-search-results{margin-inline:auto;text-align:left}
+
+#main .knowledge-page>section.lv-section{padding:96px 0;background:#faf5ef}
+#main .knowledge-page .lv-head{max-width:648px;justify-items:center;gap:24px;margin:auto;text-align:center}
+#main .knowledge-page :is(.lv-head,.lv-cta-card) h2{font-size:48px;line-height:1}
+#main .knowledge-page .lv-head>p:not(.lv-kicker){font:18px/normal var(--lv-sans);color:rgba(26,63,60,.75)}
+#main .knowledge-page .knowledge-topic-list{gap:0;margin-top:56px;border-top:var(--kb-line)}
+#main .knowledge-page :is(.knowledge-topic-row,.knowledge-question-list details){
+  border-radius:0;border-bottom:var(--kb-line);
+}
+#main .knowledge-page .knowledge-topic-toggle{
+  padding:32px 0;grid-template-columns:72px minmax(0,1fr) 24px;gap:16px;align-items:start;
+  background:transparent;border:0;border-radius:0;box-shadow:none;
+}
+#main .knowledge-page .knowledge-topic-toggle>span:first-child{font:500 18px/1.4 var(--lv-sans);color:#4d5751}
+#main .knowledge-page .knowledge-topic-toggle h3{font-size:24px;font-weight:600!important;line-height:29px}
+#main .knowledge-page .knowledge-topic-toggle p{margin:8px 0 0;font:18px/22px var(--lv-sans);color:rgba(26,63,60,.75)}
+#main .knowledge-page .knowledge-topic-panel{margin:0;padding:0 0 32px 88px}
+#main .knowledge-page .knowledge-topic-panel section+section{margin-top:32px}
+#main .knowledge-page .knowledge-topic-panel h3{margin:0 0 12px;color:#b87d00;font-size:14px;line-height:17px}
+#main .knowledge-page .knowledge-subtopic-list{border:0;border-radius:0;background:transparent}
+#main .knowledge-page .knowledge-subtopic-list button{
+  padding:16px 0;grid-template-columns:40px minmax(0,1fr) auto;align-items:start;gap:16px;
+  border:0;border-top:var(--kb-line);
+}
+#main .knowledge-page .knowledge-subtopic-list strong{font:600 16px/19px var(--lv-sans);color:#1a3f3c}
+#main .knowledge-page .knowledge-subtopic-list p{
+  margin:6px 0 0;font:16px/19px var(--lv-sans);color:rgba(26,63,60,.6);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+#main .knowledge-page .lv-kb-popular .lv-wrap{display:grid;justify-items:center}
+#main .knowledge-page [data-open-questions]{
+  grid-row:2;margin-top:24px;padding:0;min-height:0;color:#1a3f3c;border:none;background:transparent;
+}
+#main .knowledge-page .knowledge-question-list{
+  grid-row:3;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;
+  gap:40px;margin:56px 0 0;padding:20px;border:0;
+}
+#main .knowledge-page .knowledge-question-list summary{font:700 16px/24px var(--lv-sans);color:#1a3f3c}
+#main .knowledge-page .knowledge-question-list details[open] summary{font-size:18px}
+#main .knowledge-page .knowledge-question-list p{font:16px/19px var(--lv-sans);color:rgba(26,63,60,.85)}
+#main .knowledge-page>section.lv-kb-recent{padding-top:48px}
+#main .knowledge-page .lv-kb-updates{margin-top:48px;gap:24px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#main .knowledge-page .lv-kb-updates article{border-radius:24px;background:rgba(26,63,60,.05);border:0}
+#main .knowledge-page .lv-kb-updates h3{font-size:18px;line-height:22px;font-weight:600!important}
+#main .knowledge-page .lv-kb-updates :is(span,time){font-size:14px;color:rgba(26,63,60,.6)}
+#main .knowledge-page .lv-cta{padding:64px 0;background:#faf5ef}
+#main .knowledge-page .lv-cta-card{
+  padding:110px 20px;gap:56px;border-radius:24px;text-align:center;
+  background:#0c201c url(../../assets/home-v2/bg-cta-d.webp) center/cover no-repeat;
+}
+#main .knowledge-page .lv-cta-card .lv-kicker{margin:0 auto 24px;color:#efac1d!important}
+#main .knowledge-page .lv-cta-card h2{max-width:760px;color:#e1f3e9}
+#main .knowledge-page .lv-cta-card h2+p{margin:24px auto 0;max-width:560px;font:18px/1.4 var(--lv-sans);color:rgba(225,243,233,.75)}
+#main .knowledge-page .btn-primary{border:0}
+#main .knowledge-page .btn-primary .bp-in{background:linear-gradient(100deg,#67F2C1,#24DB78)!important;color:#063126!important;border-color:transparent!important}
+#main .knowledge-page .btn-primary .bp-in .bp-ic{filter:brightness(.55)}
+@media(max-width:1100px){
+  #main .knowledge-page{--kb-edge:32px}
+  #main .knowledge-page .lv-kb-updates{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:767px){
+  #main .knowledge-page{--kb-edge:20px}
+  #main .knowledge-page>section.lv-section{padding:48px 0}
+  #main .knowledge-page .knowledge-hero{padding:48px 0;background-image:url(../../assets/home-v2/bg-sec-m.webp)}
+  #main .knowledge-page .knowledge-hero h1{font-size:40px}
+  #main .knowledge-page :is(.lv-head,.lv-cta-card) h2{font-size:32px}
+  #main .knowledge-page .knowledge-hero>div>p:not(.kicker),#main .knowledge-page .lv-head>p:not(.lv-kicker){font-size:16px}
+  #main .knowledge-page .knowledge-search input,#main .knowledge-page .knowledge-search button{font-size:14px}
+  #main .knowledge-page .knowledge-topic-toggle{grid-template-columns:minmax(0,1fr) 24px}
+  #main .knowledge-page .knowledge-topic-toggle>span:first-child{grid-column:1/-1}
+  #main .knowledge-page .knowledge-topic-toggle h3{font-size:20px;line-height:24px}
+  #main .knowledge-page .knowledge-topic-panel{padding-left:0}
+  #main .knowledge-page .knowledge-subtopic-list button{grid-template-columns:minmax(0,1fr)}
+  #main .knowledge-page .knowledge-question-list,#main .knowledge-page .lv-kb-updates{grid-template-columns:minmax(0,1fr)}
+  #main .knowledge-page .knowledge-question-list{gap:20px;margin-top:46px;padding:0}
+  #main .knowledge-page .lv-cta-card{padding:72px 20px;background-image:url(../../assets/home-v2/bg-cta-m.webp)}
+}
