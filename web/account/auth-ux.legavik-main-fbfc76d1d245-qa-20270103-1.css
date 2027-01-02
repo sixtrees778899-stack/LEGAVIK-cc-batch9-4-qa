@@ -1,0 +1,239 @@
+@import url("../shared/tokens.css");
+button,
+.primary-link {
+  transition: transform .12s ease, filter .15s ease, box-shadow .15s ease;
+}
+
+button:hover,
+.primary-link:hover {
+  filter: brightness(1.08);
+  box-shadow: var(--ui-f04449f48f4f);
+}
+
+button:active,
+.primary-link:active {
+  transform: translateY(1px) scale(.985);
+  filter: brightness(.96);
+  box-shadow: var(--ui-93b999f7bb50);
+}
+
+button:focus-visible,
+.primary-link:focus-visible {
+  outline: 3px solid rgba(72, 227, 154, .38);
+  outline-offset: 3px;
+}
+
+button[aria-busy="true"] {
+  cursor: progress;
+  filter: saturate(.78);
+}
+
+button[aria-busy="true"]::after {
+  content: "";
+  display: inline-block;
+  width: .75em;
+  height: .75em;
+  margin-left: var(--ui-1a56ba5f9f67);
+  border: 2px solid rgba(255, 255, 255, .45);
+  border-top-color: #fff;
+  border-radius: var(--ui-515b0451a3de);
+  animation: auth-spin .8s linear infinite;
+}
+
+.link-button[aria-busy="true"]::after {
+  border-color: rgba(6, 76, 60, .28);
+  border-top-color: var(--green);
+}
+
+.send-status {
+  min-height: 1.5em;
+  margin: var(--ui-ab79ea2b8573);
+  color: var(--ui-e9c2d631500b);
+}
+
+.password-policy {
+  margin: var(--ui-ab79ea2b8573);
+  color: var(--ui-1cce9d6337c6);
+}
+
+.auth-card > p:not(.eyebrow),
+.auth-card .form-message,
+.auth-card .send-status,
+.auth-card .password-policy {
+  font-size: var(--ui-226444d36645);
+  line-height: 1.5;
+}
+
+.password-control {
+  position: relative;
+  display: block;
+}
+
+.password-control input {
+  padding-right: var(--ui-ad10db32c8cf);
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: var(--ui-35eecf3e8311);
+  border-radius: var(--ui-2107b81a7fad);
+  background: transparent;
+  color: var(--green);
+  box-shadow: var(--ui-f8ada6901bd1);
+}
+
+.password-toggle:hover {
+  background: #edf7f1;
+  box-shadow: var(--ui-f8ada6901bd1);
+}
+
+.password-toggle:active {
+  transform: translateY(calc(-50% + 1px)) scale(.96);
+}
+
+.password-toggle svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.password-toggle .eye-open { display: none; }
+.password-toggle .eye-closed { display: block; }
+.password-toggle[aria-pressed="true"] .eye-open { display: block; }
+.password-toggle[aria-pressed="true"] .eye-closed { display: none; }
+
+.password-toggle[aria-busy="true"]::after {
+  display: none;
+}
+
+@keyframes auth-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button,
+  .primary-link { transition: none; }
+  button[aria-busy="true"]::after { animation: none; }
+}
+
+@media (max-width: 640px) {
+  button, .button, a.button, .primary-link { min-height: 44px; }
+  .auth-card, .password-control { min-width: 0; overflow-wrap: anywhere; }
+  .password-toggle { width: 44px; height: 44px; min-height: 44px; }
+  .password-control input { min-height: 48px; padding-right: 58px; }
+}
+
+/* UI-18: retain phone geometry and touch sizes through tablet portrait. */
+@media (min-width: 641px) and (max-width: 768px) {
+  button, .button, a.button, .primary-link { min-height: 44px; }
+  .auth-card, .password-control { min-width: 0; overflow-wrap: anywhere; }
+  .password-toggle { width: 44px; height: 44px; min-height: 44px; }
+  .password-control input { min-height: 48px; padding-right: 58px; }
+}
+
+/* LOGIN-02 — other auth stages share the card and keep their original layout. */
+body:has(.auth-layout :is(#login-form, #signup-form)),
+#account-app:has(:is(#login-form, #signup-form)),
+main:has(.auth-layout :is(#login-form, #signup-form)) {
+  background: #faf5ef;
+}
+
+#account-app:has(:is(#login-form, #signup-form)) > :is(#site-header.bh, footer) {
+  background: var(--lv-topbar);
+}
+
+.auth-layout:has(:is(#login-form, #signup-form)) {
+  max-width: 1120px;
+  margin: 56px auto 96px;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  place-items: stretch;
+  justify-content: stretch;
+  min-height: 0;
+  background: none;
+}
+
+.auth-layout:has(:is(#login-form, #signup-form))::before {
+  content: "";
+  display: block;
+  width: 100%;
+  min-height: 560px;
+  border-radius: 28px 0 0 28px;
+  background:
+    url("../assets/home-v2/logo-symbol.png") center / 120px auto no-repeat,
+    radial-gradient(120% 120% at 20% 10%, #1f5a46, #12362c 50%, #0d2620);
+}
+
+.auth-card:has(:is(#login-form, #signup-form)) {
+  min-width: 0;
+  max-width: none;
+  width: auto;
+  margin: 0;
+  padding: 52px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 1px solid rgba(18, 54, 44, .08);
+  border-left: 0;
+  border-radius: 0 28px 28px 0;
+  background: #fffdf9;
+  box-shadow: 0 24px 60px rgba(18, 54, 44, .08);
+
+  &, & * {
+    font-family: Inter, "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  }
+
+  & h1 {
+    font-size: 34px;
+    font-weight: 500;
+    letter-spacing: -.01em;
+    color: #12362c;
+    margin: 0 0 10px;
+  }
+
+  & > p { color: #5a655f; margin: 0 0 26px; }
+  & label { font-weight: 600; color: #12362c; }
+  & input {
+    border-radius: 14px;
+    min-height: 52px;
+    border: 1px solid rgba(18, 54, 44, .22);
+    background: #fff;
+    font-size: 16px;
+  }
+
+  & form > button[type="submit"] {
+    min-height: 54px;
+    border-radius: 999px;
+    background: #12362c;
+    color: #f4f1ea;
+    font-weight: 700;
+  }
+
+  & .password-policy { font-size: 13px; color: #5a655f; }
+}
+
+@media (max-width: 860px) {
+  .auth-layout:has(:is(#login-form, #signup-form)) {
+    grid-template-columns: minmax(0, 1fr);
+    margin: 28px auto 64px;
+    padding: 0 16px;
+  }
+  .auth-layout:has(:is(#login-form, #signup-form))::before { display: none; }
+  .auth-card:has(:is(#login-form, #signup-form)) {
+    border-radius: 24px;
+    border-left: 1px solid rgba(18, 54, 44, .08);
+    padding: 30px 22px;
+  }
+  .auth-card:has(:is(#login-form, #signup-form)) h1 { font-size: 28px; }
+}
