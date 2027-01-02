@@ -1,3 +1,107 @@
+.hb-kicker{font-size:14px;font-weight:500;line-height:17px;color:#b87d00}
+.hb-kicker.hb-gold{color:#efac1d}
+#site-header.bh{display:block;position:relative;z-index:30;height:auto;background:#101c1c;border:0;box-shadow:none;font-family:Inter,"SF Pro Display","PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#site-header.bh *{box-sizing:border-box;margin:0}
+#site-header.bh :is(a,button){min-width:0;min-height:0;text-decoration:none;color:inherit;font:inherit;background:none;border:0;padding:0;cursor:pointer;box-shadow:none;transform:none}
+#site-header.bh svg{display:block}
+#site-header.bh .bh-in{position:relative;max-width:1440px;height:88px;margin:0 auto;padding:24px 56px;display:flex;align-items:center;gap:40px;flex-wrap:nowrap;background:none;border:0}
+#site-header.bh .bh-logo{display:flex;align-items:center;gap:12px;flex:none;min-width:185px;width:auto;max-width:none}
+#site-header.bh .bh-logo .bh-wm{width:128px;height:22px}
+#site-header.bh nav.bh-nav{flex:1;display:flex;align-items:center;justify-content:flex-end;gap:40px;margin:0;padding:0;width:auto;height:auto;position:static;background:none;border:0;box-shadow:none;overflow:visible}
+#site-header.bh .bh-links{display:flex;gap:16px}
+#site-header.bh .bh-links a,#site-header.bh .bh-sign{position:static;display:block;padding:0;border-radius:0;font-size:14px;font-weight:500;line-height:40px;color:rgba(225,243,233,.75);white-space:nowrap;background:none}
+#site-header.bh .bh-links a:hover,#site-header.bh .bh-links a.active,#site-header.bh .bh-sign:hover{color:#e1f3e9;background:none}
+#site-header.bh .bh-links a.active:after{content:none}
+#site-header.bh .bh-actions{display:flex;align-items:center;gap:4px;flex:none;margin:0}
+#site-header.bh .bh-cc{display:flex;align-items:center;gap:6px;padding:2px 12px;font-size:14px;font-weight:600;line-height:17px;color:#e1f3e9;white-space:nowrap}
+#site-header.bh .bh-rc{display:block;padding:2px;border-radius:12px;background:rgba(255,255,255,.03)}
+#site-header.bh .bh-rc span{display:block;padding:4px 12px;line-height:26px;border-radius:12px;border:1px solid rgba(80,158,152,.16);background:linear-gradient(90deg,#25534c,#101c1c);font-size:14px;font-weight:600;color:#e1f3e9;white-space:nowrap}
+#site-header.bh .bh-sign{padding:0 12px}
+#site-header.bh .bh-sign[href$="#center"]:not([data-account-signed-in]){display:none}
+#site-header.bh .bh-lang{display:flex;align-items:center;gap:4px;padding:8px 12px;color:#e1f3e9;line-height:19px}
+#site-header.bh .bh-lang b{font-size:16px;font-weight:600;margin-right:4px}
+#site-header.bh .bh-burger{display:none}
+#site-header.bh .lang-dd{position:relative}
+#site-header.bh .lang-menu{display:none;position:absolute;top:100%;right:0;width:160px;padding:5px;flex-direction:column;gap:4px;background:#0d221d;border:1px solid rgba(255,255,255,.1);border-radius:10px;z-index:40}
+#site-header.bh .lang-dd.open .lang-menu{display:flex}
+#site-header.bh .lang-menu button{height:43px;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:16px;font-weight:400;line-height:19px;color:#e1f3e9}
+#site-header.bh .lang-menu button[aria-pressed="true"]{background:rgba(255,255,255,.1);font-weight:600;text-decoration:none}
+#site-header.bh .lang-dd .bh-lang svg:last-child{transition:transform .2s}
+#site-header.bh .lang-dd.open .bh-lang svg:last-child{transform:rotate(180deg)}
+#site-header.bh .mobile-customer-nav[hidden]{display:none}
+@media (max-width:1439px){
+  #site-header.bh .bh-in{padding:24px 32px}
+  #site-header.bh .bh-links{gap:12px}
+}
+@media (max-width:1100px){
+  #site-header.bh .bh-in{height:72px;padding:24px 30px;gap:0;justify-content:space-between}
+  #site-header.bh .bh-logo{gap:9px;min-width:0}
+  #site-header.bh .bh-logo>svg:first-child{width:24px;height:24px}
+  #site-header.bh .bh-logo .bh-wm{width:96px;height:16.5px}
+  #site-header.bh .bh-burger{display:block;width:24px;height:24px}
+  #site-header.bh .bh-burger svg{width:24px;height:24px}
+  #site-header.bh .bh-burger .i-close,#site-header.bh:is(.menu-open,.mobile-nav-open) .bh-burger .i-open{display:none}
+  #site-header.bh:is(.menu-open,.mobile-nav-open) .bh-burger .i-close{display:block}
+  #site-header.bh nav.bh-nav{display:none;position:absolute;left:0;right:0;top:72px;max-height:calc(100dvh - 72px);overflow:visible;background:#111c1c;padding:30px 30px 56px;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:40px;flex-wrap:nowrap;overflow-y:auto}
+  #site-header.bh:is(.menu-open,.mobile-nav-open) nav.bh-nav{display:flex}
+  #site-header.bh .bh-links{flex-direction:column;gap:0}
+  #site-header.bh .bh-links a{min-height:0;padding:0;border:0;font-size:14px;line-height:40px}
+  #site-header.bh .bh-actions{flex-direction:column;align-items:stretch;gap:8px}
+  #site-header.bh .bh-cc{height:40px;justify-content:center;border:1px solid rgba(255,255,255,.1);border-radius:12px}
+  #site-header.bh .bh-rc span{text-align:center;line-height:30px}
+  #site-header.bh .bh-sign{height:40px;display:flex;align-items:center;justify-content:center;padding:0;line-height:17px;background:none!important;border-radius:0;max-width:none;overflow:visible}
+  #site-header.bh .bh-sign[href$="#center"]:not([data-account-signed-in]){display:none}
+  #site-header.bh .lang-dd{position:absolute;top:18px;right:64px}
+  #site-header.bh .lang-menu{left:auto;right:0}
+  #site-header.bh .mobile-customer-nav:not([hidden]){display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;padding:12px 30px 24px;background:#111c1c}
+  #site-header.bh .mobile-customer-nav>*{display:block;min-height:0;padding:0;font-size:14px;font-weight:500;line-height:40px;color:rgba(225,243,233,.75);text-align:left;background:none;border:0}
+  #site-header.bh .mobile-customer-nav [aria-current="page"]{color:#e1f3e9;font-weight:600}
+}
+@media (min-width:1180px) and (max-width:1379px){
+  html:lang(en) #site-header.bh .bh-in{padding:24px 24px;gap:20px}
+  html:lang(en) #site-header.bh .bh-logo{gap:9px;min-width:0}
+  html:lang(en) #site-header.bh .bh-logo>svg:first-child{width:24px;height:24px}
+  html:lang(en) #site-header.bh .bh-logo .bh-wm{width:96px;height:16.5px}
+  html:lang(en) #site-header.bh nav.bh-nav{gap:20px}
+  html:lang(en) #site-header.bh .bh-links{gap:10px}
+  html:lang(en) #site-header.bh .bh-links a,html:lang(en) #site-header.bh .bh-sign,html:lang(en) #site-header.bh .bh-cc,html:lang(en) #site-header.bh .bh-rc span{font-size:13px}
+  html:lang(en) #site-header.bh .bh-cc{padding:2px 8px}
+  html:lang(en) #site-header.bh .bh-rc span{padding:4px 10px}
+  html:lang(en) #site-header.bh .bh-sign{padding:0 8px}
+  html:lang(en) #site-header.bh .bh-lang{padding:8px 6px}
+}
+@media (min-width:1101px) and (max-width:1179px){
+  html:lang(en) #site-header.bh .bh-in{height:72px;padding:24px 30px;gap:0;justify-content:space-between}
+  html:lang(en) #site-header.bh .bh-logo{gap:9px;min-width:0}
+  html:lang(en) #site-header.bh .bh-logo>svg:first-child{width:24px;height:24px}
+  html:lang(en) #site-header.bh .bh-logo .bh-wm{width:96px;height:16.5px}
+  html:lang(en) #site-header.bh .bh-burger{display:block;width:24px;height:24px}
+  html:lang(en) #site-header.bh .bh-burger svg{width:24px;height:24px}
+  html:lang(en) #site-header.bh .bh-burger .i-close,html:lang(en) #site-header.bh:is(.menu-open,.mobile-nav-open) .bh-burger .i-open{display:none}
+  html:lang(en) #site-header.bh:is(.menu-open,.mobile-nav-open) .bh-burger .i-close{display:block}
+  html:lang(en) #site-header.bh nav.bh-nav{display:none;position:absolute;left:0;right:0;top:72px;max-height:calc(100dvh - 72px);overflow:visible;background:#111c1c;padding:30px 30px 56px;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:40px;flex-wrap:nowrap;overflow-y:auto}
+  html:lang(en) #site-header.bh:is(.menu-open,.mobile-nav-open) nav.bh-nav{display:flex}
+  html:lang(en) #site-header.bh .bh-links{flex-direction:column;gap:0}
+  html:lang(en) #site-header.bh .bh-links a{min-height:0;padding:0;border:0;font-size:14px;line-height:40px}
+  html:lang(en) #site-header.bh .bh-actions{flex-direction:column;align-items:stretch;gap:8px}
+  html:lang(en) #site-header.bh .bh-cc{height:40px;justify-content:center;border:1px solid rgba(255,255,255,.1);border-radius:12px}
+  html:lang(en) #site-header.bh .bh-rc span{text-align:center;line-height:30px}
+  html:lang(en) #site-header.bh .bh-sign{height:40px;display:flex;align-items:center;justify-content:center;padding:0;line-height:17px;background:none!important;border-radius:0;max-width:none;overflow:visible}
+  html:lang(en) #site-header.bh .bh-sign[href$="#center"]:not([data-account-signed-in]){display:none}
+  html:lang(en) #site-header.bh .lang-dd{position:absolute;top:18px;right:64px}
+  html:lang(en) #site-header.bh .lang-menu{left:auto;right:0}
+  html:lang(en) #site-header.bh .mobile-customer-nav:not([hidden]){display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;padding:12px 30px 24px;background:#111c1c}
+  html:lang(en) #site-header.bh .mobile-customer-nav>*{display:block;min-height:0;padding:0;font-size:14px;font-weight:500;line-height:40px;color:rgba(225,243,233,.75);text-align:left;background:none;border:0}
+  html:lang(en) #site-header.bh .mobile-customer-nav [aria-current="page"]{color:#e1f3e9;font-weight:600}
+}
+#site-header.bh .bh-logo{padding:10px 0;margin:-10px 0}
+#site-header.bh .bh-burger{width:44px;height:44px;margin:-10px;display:none;place-items:center}
+@media (max-width:1100px){#site-header.bh .bh-burger{display:grid;width:44px;height:44px}#site-header.bh .bh-links a{padding:2px 0;margin:-2px 0}}
+@media (min-width:1101px) and (max-width:1179px){html:lang(en) #site-header.bh .bh-burger{display:grid;width:44px;height:44px}html:lang(en) #site-header.bh .bh-links a{padding:2px 0;margin:-2px 0}}
+@media (min-width:641px){#site-header.bh .bh-sign[href$="#center"]{display:none}}
+@media (max-width:640px){#site-header.bh .bh-sign:not([data-account-signed-in]){font-size:0}#site-header.bh .bh-sign:not([data-account-signed-in])::before{content:"Sign in";font-size:14px}}
+@media (prefers-reduced-motion:reduce){#site-header.bh .lang-dd .bh-lang svg:last-child{transition:none}}
+
 * { box-sizing: border-box; }
 
 body {

@@ -17,3 +17,4 @@ Homepage (Bato design, Figma "Home page " 788:646 / "Home page - Mobile" 793:138
 | inter-latin*.woff2 | Inter by Rasmus Andersson, SIL Open Font License 1.1 (https://github.com/rsms/inter), Google Fonts latin subset |
 
 Pexels licence: free to use, no attribution required (https://www.pexels.com/license/).
+st-1.webp — Bato 网页样稿素材（web-check-1230 batch1），/check 头图
