@@ -1,0 +1,386 @@
+@import url("../shared/topbar.css");
+.lv-v2-foot{display:none}
+/* WEB-CF-02 · Bato Part 4 v2, 2026-12-29 */
+:root{--bc-page:#F7F5F0;--bc-panel:#E1EEE5;--bc-ink:#12362C;--bc-ink2:#0f2e26;--bc-muted:#52645C;--bc-gold:#b87d00;--bc-line:#C9DCCF;--bc-chip:#CFE4D6;--bc-dark:#12362C;--bc-r:20px}
+
+
+/* Compact QA header. The map entry uses the shared .nav-shell markup. */
+#site-header.bh{background:var(--lv-topbar);color:white;border:0;height:auto;padding:0}
+#site-header.bh .nav-shell{max-width:1440px;margin:auto;height:88px;padding:0 56px;justify-content:space-between;gap:12px}
+#site-header.bh .wordmark{display:flex;align-items:center;gap:12px;width:auto;max-width:none}#site-header.bh .bh-sym{width:32px;height:32px;flex:none}
+#site-header.bh .bh-wm{width:128px;max-width:30vw;height:auto;filter:brightness(0) invert(1)}
+#site-header.bh nav,#site-header.bh .nav-actions>:is(.account-state-link,.recovery-center-link,#menu){display:none}
+#site-header.bh .nav-actions,#site-header.bh .language-switch{display:flex;align-items:center;color:white}
+#site-header.bh .bh-cc,#site-header.bh [data-locale]{color:white;font-size:14px;white-space:nowrap;padding:10px 8px}
+#site-header.bh .bh-cc{font-weight:600;text-decoration:none}
+#site-header.bh .bh-cc:hover{text-decoration:underline}
+@media(max-width:767px){
+ #site-header.bh .nav-shell{height:72px;padding:0 16px;gap:6px}
+ #site-header.bh .bh-sym{width:24px;height:24px}#site-header.bh .bh-wm{width:96px}#site-header.bh .wordmark{gap:9px}
+ #site-header.bh .bh-cc,#site-header.bh [data-locale]{padding:10px 4px;font-size:13px}
+}
+
+/* Keep the creation layout out of updates, checkout, generation and downloads. */
+@scope (html:has(body:not(.secure-workspace) #app:is(
+  [data-view="guide"],[data-view="module-detail"],[data-view="accounts"],[data-view="conditions"],
+  [data-view="locations"],[data-view="instructions"],[data-view="assistants"],[data-view="message"],[data-view="review"],[data-view="before"],[data-view="password"]
+))) {
+html body{background:var(--bc-page)!important;color:var(--bc-ink);font-family:Inter,"SF Pro Display","PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+
+/* 2. The map title and six steps share a non-sticky white card. */
+.map-context #save-state,main#app[data-view="review"] .module-heading > .subtitle{display:none!important}
+html body .map-context{position:static!important;top:auto!important;max-width:1180px;margin:24px auto 0!important;padding:18px 24px 6px!important;background:#fff!important;border:1px solid #E4ECE6;border-bottom:0;border-radius:16px 16px 0 0;box-sizing:border-box}
+html body .map-context #app-home{background:none!important;border:0!important;padding:0!important;color:#12362C!important;font-weight:600;font-size:15px}
+html body #flow-nav{position:static!important;top:auto!important;max-width:1180px;margin:0 auto 8px!important;padding:6px 24px 20px!important;background:#fff!important;border:1px solid #E4ECE6;border-top:0;border-radius:0 0 16px 16px;display:grid!important;grid-template-columns:repeat(6,1fr);gap:14px;box-sizing:border-box}
+html body #flow-nav button{position:relative;display:flex!important;flex-direction:column;align-items:flex-start;gap:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;color:#52645C!important;font-size:12px!important;font-weight:600!important;text-align:left;line-height:1.35;min-height:0!important;white-space:normal!important}
+html body #flow-nav button::before{content:attr(data-step);display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#fff;border:1px solid #CFE4D6;color:#52645C;font-size:11px;font-weight:600;flex:none;margin-bottom:20px}
+html body #flow-nav button::after{content:"";position:absolute;left:0;right:0;top:31px;height:3px;background:#E4ECE6;border-radius:2px}
+html body #flow-nav button.complete::before{content:"✓";background:#12362C;border-color:#12362C;color:#fff}
+html body #flow-nav button.complete::after{background:#12362C}
+html body #flow-nav button.complete{color:#12362C!important}
+html body #flow-nav button.active::before{background:#B87D00;border-color:#B87D00;color:#fff}
+html body #flow-nav button.active::after{background:#B87D00}
+html body #flow-nav button.active{color:#B87D00!important}
+
+html body .map-context{height:auto}
+html body .map-context #app-home{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+html body #flow-nav button{border-radius:0;min-width:0;overflow-wrap:anywhere}
+html body #flow-nav button::after{display:block;transform:none;width:auto}
+html body #flow-nav button:hover{transform:none}
+html body.pre-map-view :is(.map-context,#flow-nav){display:none!important}
+
+/* 3. Page column + heading (Bato: centred, gold kicker, Inter title) */
+html body main#app{width:min(880px,calc(100% - 40px));padding:48px 0 120px;background:transparent}
+html body main#app[data-view="guide"],html body main#app[data-view="module-detail"]{width:min(1312px,calc(100% - 40px))}
+main#app .module-heading,main#app .page-intro{max-width:none;text-align:center;margin:0 0 28px}
+main#app .eyebrow{color:var(--bc-gold);font-size:14px;font-weight:500;letter-spacing:0;text-transform:none}
+main#app,main#app *:not(code):not(pre){font-family:Inter,"SF Pro Display","PingFang SC","Noto Sans SC",sans-serif}
+main#app h1,main#app h2,main#app h3{font-family:Inter,"SF Pro Display","PingFang SC","Noto Sans SC",sans-serif;color:var(--bc-ink);letter-spacing:-.01em}
+main#app h1{font-size:40px;line-height:1.2;font-weight:500;margin:10px 0 12px}
+main#app h2{font-size:22px;font-weight:600}
+main#app p{color:var(--bc-ink)}
+main#app .module-operation-prompt{text-align:center;color:var(--bc-muted);font-size:15px;line-height:1.6;max-width:640px;margin:24px auto}
+
+/* 4. Safety banner (Bato: light panel + shield chip, not dark) */
+main#app .security-note{display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto;column-gap:16px;row-gap:4px;align-items:start;background:var(--bc-panel);color:var(--bc-ink);border:0;border-radius:16px;padding:20px 24px;margin:0 0 16px}
+main#app .security-note:before{content:"";grid-row:1/3;width:40px;height:40px;border-radius:50%;background:#CFE4D6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2312362C'%3E%3Cpath d='M12 2 4 5v6c0 5 3.4 9.5 8 11 4.6-1.5 8-6 8-11V5l-8-3z'/%3E%3C/svg%3E") center/18px no-repeat}
+main#app .security-note strong{font-size:15px;font-weight:600;color:var(--bc-ink)}
+main#app .security-note span{font-size:13px;color:var(--bc-muted)}
+
+main#app[data-view="before"] .security-note{background:#12362C;color:white}
+main#app[data-view="before"] .security-note :is(p,strong,span){color:white}
+/* 5. "How to fill this in" (Bato: white row, book icon, gold + ) */
+main#app details.module-instructions{background:#fff;border:0;border-radius:16px;box-shadow:none;margin:0 0 16px;padding:0}
+main#app details.module-instructions>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:20px 24px;font-size:15px;font-weight:600;color:var(--bc-ink);cursor:pointer}
+main#app details.module-instructions>summary::-webkit-details-marker{display:none}
+main#app details.module-instructions>summary:before{content:"";width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2312362C' stroke-width='2'%3E%3Cpath d='M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z'/%3E%3C/svg%3E") center/contain no-repeat}
+main#app details.module-instructions>summary:after{content:"+";margin-left:auto;color:var(--bc-gold);font-size:20px;font-weight:400}
+main#app details.module-instructions[open]>summary:after{content:"×"}
+main#app details.module-instructions[open]{background:var(--bc-panel);padding:0 12px 12px}
+main#app details.module-instructions[open]>div{display:grid;gap:12px}
+main#app .module-guidance-topic{background:#fff;border:0;border-radius:12px;padding:16px 18px;box-shadow:none}
+main#app .module-guidance-sequence .module-guidance-topic{background:#F2F8F4}
+main#app .module-guidance-topic h3{font-size:14px;font-weight:600;margin:0 0 6px}
+
+/* 6. Cards: catalog, account fieldsets, panels (white, 20px radius, no shadow) */
+main#app .card,main#app fieldset{background:#fff;border:1px solid #E4ECE6;border-radius:var(--bc-r);box-shadow:none;padding:28px 32px;margin:0 0 16px}
+main#app fieldset legend{float:left;width:100%;margin:0 0 18px;padding:0;background:none;color:var(--bc-ink);font-size:18px;font-weight:600;border-radius:0}
+main#app fieldset legend+*{clear:both}
+main#app .field{font-size:13px;font-weight:600;color:var(--bc-ink);gap:8px;margin:0 0 18px}
+main#app input:not([type=checkbox]):not([type=radio]),main#app select,main#app textarea{border:1px solid var(--bc-line);border-radius:12px;background:#fff;color:var(--bc-ink);padding:12px 14px;font-size:14px;box-shadow:none}
+main#app textarea{min-height:104px}
+main#app input:focus,main#app select:focus,main#app textarea:focus{outline:2px solid #8fb5ad;outline-offset:1px;border-color:#8fb5ad}
+main#app label.choice{border:1px solid var(--bc-line);border-radius:12px;background:#EEF5F0!important}
+main#app label.choice:has(input:checked){background:var(--bc-panel)!important}
+html body main#app .catalog-category-row>button.secondary,html body main#app .catalog-category-row>button,html body main#app .catalog-choice{background:#fff!important;border:1px solid var(--bc-line)!important;border-radius:14px!important;box-shadow:none!important;color:var(--bc-ink)!important}
+html body main#app .catalog-category-row>button.active{border-color:var(--bc-ink)!important}
+main#app .catalog-category-row>button b{color:var(--bc-gold)}
+html body main#app .catalog-choice.selected{background:#EEF5F0!important;border-color:var(--bc-ink)!important}
+main#app .catalog-check{background:var(--bc-ink);color:#fff}
+main#app .selected-summary span{background:var(--bc-chip);color:var(--bc-ink)}
+
+/* 7. Extra attachments (Bato: green panel, icon chip, white template row) */
+main#app .module-attachment-zone{background:var(--bc-panel);border:0;border-radius:var(--bc-r);padding:24px;box-shadow:none;margin:24px 0 16px}
+main#app .module-attachment-zone>div{display:block}
+main#app .module-attachment-zone h2{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:600;margin:0 0 12px}
+main#app .module-attachment-zone h2:before{content:"";flex:none;width:36px;height:36px;border-radius:50%;background:#CFE4D6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2312362C' stroke-width='2'%3E%3Cpath d='m21 12-8.5 8.5a6 6 0 0 1-8.5-8.5L12.5 3.5a4 4 0 0 1 5.7 5.7L9.6 17.8a2 2 0 0 1-2.8-2.8L15 6.8'/%3E%3C/svg%3E") center/16px no-repeat}
+main#app .module-attachment-zone p{font-size:13px;line-height:1.6;color:var(--bc-ink);max-width:none}
+main#app .module-template-tools{display:flex;flex-direction:column;align-items:stretch;gap:0;margin-top:16px;border-top:1px solid var(--bc-line);padding-top:16px}
+main#app .module-template-menu>summary{display:block;background:#fff;border-radius:12px;padding:16px 18px;font-size:14px;font-weight:600;color:var(--bc-ink);text-decoration:none;list-style:none}
+main#app .module-template-panel{background:#fff;border-radius:0 0 12px 12px;margin-top:-6px;padding:6px 18px 16px}
+main#app .module-guidance-link{display:flex;justify-content:space-between;align-items:center;width:100%;background:none!important;border:0!important;border-bottom:1px solid var(--bc-line)!important;border-radius:0!important;box-shadow:none!important;padding:16px 18px!important;color:var(--bc-ink)!important;font-size:14px;font-weight:600;text-decoration:none;text-align:left}
+main#app .attachment-guidance-more>summary{font-size:13px;font-weight:600;color:var(--bc-ink);text-decoration:underline;margin-top:12px}
+
+/* 8. Buttons + sticky action bar (Bato: white bar, green secondary, #12362C primary) */
+main#app button,main#app .button{border-radius:12px;box-shadow:none;font-weight:600;font-size:14px}
+main#app #module-continue,main#app .actions>button:not(.secondary):not(.quiet):not(.danger),main#app .sticky-actions>button:not(.secondary){background:var(--bc-ink)!important;color:#fff!important;border-color:var(--bc-ink)!important}
+main#app button.secondary,main#app button.quiet{background:var(--bc-panel)!important;color:var(--bc-ink)!important;border-color:var(--bc-panel)!important}
+main#app .sticky-actions{background:#fff;border:0;border-radius:16px;box-shadow:0 8px 28px rgba(16,28,28,.08);padding:8px;gap:8px;bottom:16px}
+main#app .sticky-actions #module-previous:before{content:"← "}
+main#app .sticky-actions #module-attachments:before{content:"+ "}
+main#app .sticky-actions #module-continue:after{content:" →"}
+main#app .sticky-actions .autosave-copy{font-size:11px;color:var(--bc-muted)}
+
+/* 9. Check and improve (review) */
+main#app[data-view="review"] .module-heading,main#app[data-view="review"]>section:first-child{text-align:center}
+main#app .review-summary,main#app .readiness-panel{background:#fff;border-radius:var(--bc-r);border:0}
+
+/* 10. Guide page (same copy; Bato hero + light sections; fixes the 1440 title overflow) */
+main#app .recovery-guide-page{color:var(--bc-ink)}
+main#app .guide-intro{background:var(--bc-dark) url(../assets/home-v2/bg-hero-d.webp) center/cover no-repeat;border-radius:24px;padding:72px 64px;color:#e1f3e9;overflow:hidden}
+main#app .guide-intro .eyebrow{color:#d8b35a}
+main#app .guide-intro h1{color:#fff;font-size:48px;line-height:1.15;font-weight:500;max-width:980px;white-space:normal;overflow-wrap:anywhere}
+main#app .guide-intro h1 span{display:block;white-space:normal}
+main#app .guide-intro p{color:rgba(225,243,233,.8)}
+main#app .guide-intro .guide-top-cta,main#app .guide-start,main#app [id^="guide-start"]{background:linear-gradient(100deg,#67F2C1,#24DB78)!important;color:#063126!important;border:0!important;border-radius:18px!important;box-shadow:0 10px 30px rgba(36,219,120,.22)!important}
+main#app .guide-definition,main#app .guide-modules-overview{padding:64px 0 0}
+main#app .guide-definition h2,main#app .guide-modules-overview h2{font-size:40px;font-weight:500}
+main#app .guide-path{background:var(--bc-panel);border-radius:16px;padding:20px 24px;border:0!important}
+main#app .guide-path:before,main#app .guide-path:after{display:none!important}
+main#app .guide-path small{color:var(--bc-gold)}
+main#app .guide-modules-overview details,main#app .guide-modules-overview article{border-color:var(--bc-line)}
+
+/* 11. Footer note */
+html body>footer{background:transparent;color:var(--bc-muted);border:0}
+
+/* 12. Part 1/2 confirm box (CONFIRM-12 copy, Bato look). Desktop: centred card on a dark veil. Mobile (<=640px): bottom sheet, buttons fixed at the bottom. */
+/* #1319 uses a native modal and adjacent name/list pairs. */
+#overlay-root #module-confirm::backdrop{background:rgba(16,28,28,.55)}
+#overlay-root #module-confirm{width:min(640px,calc(100% - 48px));max-height:calc(100dvh - 48px);padding:0;background:#fff;border-radius:24px;box-shadow:0 24px 64px rgba(16,28,28,.25);font-family:Inter,"SF Pro Display","PingFang SC","Noto Sans SC",sans-serif;color:var(--bc-ink)}
+#overlay-root #module-confirm .content{padding:32px 32px 8px;overflow:auto}
+#overlay-root #module-confirm h2{font-size:24px;line-height:1.25;font-weight:600;margin:0 0 10px;color:var(--bc-ink)}
+#overlay-root #module-confirm #module-confirm-body{font-size:14px;line-height:1.6;color:var(--bc-muted);margin:0 0 16px}
+#overlay-root #module-confirm .count{display:inline-block;color:inherit;background:var(--bc-chip);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600;margin:0 0 16px}
+#overlay-root #module-confirm ol{display:grid;gap:8px}
+#overlay-root #module-confirm li{margin:0;border:0;background:var(--bc-panel);color:inherit;border-radius:14px;padding:14px 16px;font-size:15px;font-weight:600}
+#overlay-root #module-confirm li span{color:var(--bc-muted);font-weight:500;margin-right:8px}
+#overlay-root #module-confirm .name{background:var(--bc-panel);border-radius:14px 14px 0 0;padding:14px 16px 8px;font-size:13px;font-weight:600;color:#12362C;margin:0}
+#overlay-root #module-confirm .conditions ol{background:var(--bc-panel);border-radius:0 0 14px 14px;padding:0 16px 14px;margin-bottom:8px;gap:6px}
+#overlay-root #module-confirm .conditions li{align-items:start;background:#fff;border-radius:10px;padding:10px 12px;font-weight:400}
+#overlay-root #module-confirm .conditions span{margin:0;font-size:14px;font-weight:400}
+#overlay-root #module-confirm .buttons{margin:0;flex-shrink:0;padding:16px 24px 24px;border-top:1px solid #E4ECE6;background:#fff}
+#overlay-root #module-confirm button{background:var(--bc-ink);color:#fff;border-radius:12px;padding:12px 18px;font-size:14px;font-weight:600;border:1px solid var(--bc-ink)}
+#overlay-root #module-confirm #module-confirm-back{background:var(--bc-chip);color:var(--bc-ink)}
+@media(max-width:640px){
+ #overlay-root #module-confirm{width:100%;height:auto;max-height:calc(100dvh - 40px);border-radius:20px 20px 0 0}
+ #overlay-root #module-confirm .content{padding:24px 18px 8px}
+ #overlay-root #module-confirm .buttons{padding:12px 16px 20px}
+ #overlay-root #module-confirm button{width:100%}
+}
+
+/* 13. Narrow screens */
+@media(max-width:767px){
+ html body main#app{padding-top:28px}
+ main#app h1{font-size:30px}
+ main#app .card,main#app fieldset{padding:20px 18px}
+ main#app .guide-intro{padding:40px 22px;border-radius:20px}main#app .guide-intro h1{font-size:32px}
+ main#app .guide-definition h2,main#app .guide-modules-overview h2{font-size:28px}
+ main#app .catalog,main#app .catalog.card{padding:18px 14px}main#app .catalog-category-row,main#app .catalog-category-row>button{min-width:0;max-width:100%;box-sizing:border-box}main#app .catalog-grid{grid-template-columns:1fr}main#app .catalog-tabs,main#app .catalog-accordion{display:block;overflow:visible}main#app .catalog-category-row{width:100%}main#app .catalog-expanded,main#app .catalog-expanded *{min-width:0;max-width:100%;box-sizing:border-box}
+ main#app .sticky-actions{flex-wrap:wrap}
+}
+
+/* fixes */
+.module-heading .eyebrow{margin-left:auto!important;margin-right:auto!important}
+.module-guidance-column{flex-direction:column;gap:12px!important}
+.catalog-category-row>button{align-items:center!important}
+.catalog-category-summary[data-lv-empty]{display:none!important}
+.recovery-guide-page .guide-intro{box-sizing:border-box;width:calc(100% - 112px)!important;max-width:1328px!important;margin-left:auto!important;margin-right:auto!important}
+@media (max-width:640px){.recovery-guide-page .guide-intro{width:calc(100% - 40px)!important}}
+#module-confirm{font-family:Inter,"SF Pro Display","PingFang SC","Noto Sans SC",system-ui,sans-serif!important}
+#module-confirm h2{font-family:inherit!important}
+/* 10 复核 12-29：剩余灰色改浅绿 */
+html body .module-guidance-topic{background:#EEF5F0!important}
+html body .security-note::before,html body .module-attachment-zone h2::before,html body h2::before{background-color:#CFE4D6!important}
+html body .catalog.card,html body .selected-accounts-empty{border-color:#E4ECE6!important}
+@media (min-width:768px){.recovery-guide-page h1{word-break:keep-all!important;text-wrap:balance}}
+.recovery-guide-page h1{line-break:strict}
+@media (max-width:767px){.recovery-guide-page h1{font-size:28px!important;line-height:1.3!important;word-break:keep-all!important;overflow-wrap:anywhere}}
+/* 10 复核第 2 轮：说明页近黑改墨绿 */
+:root,html body{--brand-dark-green:#12362C!important;--ui-9b138d4240db:#12362C!important}
+html body .recovery-guide-page .guide-intro{background:radial-gradient(ellipse 60% 80% at 20% 100%,rgba(60,150,118,.50),transparent 70%),radial-gradient(ellipse 50% 70% at 90% 10%,rgba(43,101,83,.45),transparent 70%),#12362C!important}
+/* 「有什么 → 留下什么说明」浅绿带：上沿细线只画到四分之三，去掉 */
+html body .guide-path div{border-top-color:transparent!important}
+html body.pre-map-view,html body .recovery-guide-page,html body #toast{--dark:#12362C!important}
+html body #intro-start,html body #app[data-view="before"]{--dark:#12362C!important}html body #intro-start{background:#12362C!important}
+/* === 漏改 4 项（12-29 第二组）=== */
+/* 1 填写示例弹窗 */
+html body .module-example-overlay{background:rgba(18,54,44,.40)!important}
+html body .module-example-drawer{background:#F7F5F0!important;border-radius:24px 0 0 24px!important;box-shadow:-24px 0 60px rgba(18,54,44,.18)!important;font-family:Inter,"PingFang SC","Noto Sans SC",system-ui,sans-serif!important}
+html body .module-example-drawer h2{color:#12362C!important;font-family:inherit!important;font-weight:600!important;letter-spacing:-.01em}
+html body .module-example-close{background:#E1EEE5!important;border:1px solid #C9DCCF!important;color:#12362C!important;border-radius:999px!important;box-shadow:none!important;font-weight:600!important}
+html body .module-example-tabs{background:#E1EEE5!important;border:0!important;border-radius:14px!important;padding:4px!important}
+html body .module-example-tabs button{background:transparent!important;color:#3D5A4E!important;border:0!important;box-shadow:none!important}
+html body .module-example-tabs button[aria-selected="true"],html body .module-example-tabs button.active{background:#fff!important;color:#12362C!important;box-shadow:0 1px 3px rgba(18,54,44,.10)!important}
+html body .module-example-numbered-help,html body .module-example-numbered-topic,html body .module-example-tab-panel>section:not(:has(.module-example-numbered-help,.module-example-numbered-topic)){background:#fff!important;border:1px solid #E4ECE6!important;border-radius:16px!important;padding:20px 22px!important;margin:0 0 14px!important;box-sizing:border-box}
+html body .module-example-drawer h3{color:#12362C!important;font-family:inherit!important}
+html body .module-example-drawer dl>div,html body .module-example-drawer .module-example-cases>*{background:#EEF5F0!important;border-color:#DCE8E0!important}
+html body .module-example-emphasis{color:#12362C!important}
+/* 2 下载填写模板 */
+html body .module-template-tools{width:100%!important;margin:14px 0 0!important;justify-items:stretch!important}
+html body .module-template-menu>summary,html body .module-template-menu-trigger{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;width:100%!important;box-sizing:border-box;text-align:left!important;background:#fff!important;border:1px solid #E4ECE6!important;border-radius:12px!important;padding:14px 16px!important;min-height:0!important;color:#12362C!important;font-size:14px!important;font-weight:600!important;text-decoration:none!important;box-shadow:none!important;cursor:pointer}
+html body .module-template-menu>summary::before,html body .module-template-menu-trigger::before{content:"";flex:0 0 18px;height:18px;background:#12362C;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14'/%3E%3C/svg%3E") center/contain no-repeat}
+html body .module-template-menu>summary::-webkit-details-marker{display:none}
+html body .module-template-panel{border:1px solid #E4ECE6!important;border-top:0!important;background:#fff!important}
+/* 4 设置恢复密码页：标题和模块页一样居中，灰改浅绿 */
+html body #app div.module-heading{text-align:center!important;margin:0 auto 28px!important;max-width:760px!important}
+html body #app div.module-heading .eyebrow{color:#B87D00!important;font-size:14px!important;font-weight:500!important;letter-spacing:normal!important;text-transform:none!important;margin:14px auto!important;max-width:680px}
+html body #app div.module-heading h1{font-size:40px!important;font-weight:500!important;letter-spacing:-.4px!important;color:#12362C!important;margin:10px 0 12px!important}
+@media(max-width:767px){html body #app div.module-heading h1{font-size:30px!important}}
+html body #generate[disabled],html body #app button[disabled]:not(.secondary){background:#E1EEE5!important;border-color:#E1EEE5!important;color:#7FA08F!important;box-shadow:none!important;opacity:1!important}
+html body #generation-stages li{background:#EEF5F0!important;border-color:#DCE8E0!important;color:#3D5A4E!important}
+html body .module-example-numbered-help:has(.module-example-numbered-topic){background:transparent!important;border:0!important;padding:0!important}
+/* 10 退回第 2 处 + 程序扫出的其余灰底：全部改浅绿 */
+html body .attachment-coverage{background:#E1EEE5!important;border-color:#CFE4D6!important}
+html body .catalog-expanded{background:#F2F8F4!important}
+html body main#app .catalog-choice{background:#EEF5F0!important}
+html body .review-overview dl>div,html body .review-attachment-stat{background:#EEF5F0!important}
+html body details.map-account{background:#F2F8F4!important}
+html body #app p{text-wrap:pretty}
+
+html body .lv-v2-note{max-width:760px;margin:0 auto 16px;display:flex;gap:12px;align-items:flex-start;padding:14px 18px;border-radius:14px;background:#EEF5F0;border:1px solid #CFE4D6;color:#12362C;box-sizing:border-box}
+html body .lv-v2-note strong{display:block;font-size:14px;font-weight:600}
+html body .lv-v2-note span{display:block;font-size:13px;color:#3d564c;margin-top:2px}
+html body .module-attachment-zone>div{display:flex!important;flex-direction:column}
+html body .module-attachment-zone .module-template-tools{display:flex!important;flex-direction:column!important;gap:0!important}
+html body main#app .module-attachment-zone .module-template-tools>.module-guidance-link{display:flex!important;justify-content:space-between;width:100%;padding:12px 4px!important;border-top:1px solid #CFE4D6!important;border-bottom:1px solid #CFE4D6!important;border-radius:0!important;background:transparent!important;text-align:left}
+html body .module-attachment-zone .module-template-tools>details{margin:8px 0!important}
+html body .lv-v2-foot{background:var(--lv-topbar);color:#C9D3CF;padding:48px max(24px,calc((100vw - 1180px)/2)) 28px;font-size:13px;margin-top:48px}
+html body .lv-v2-foot .t{display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:24px}
+html body .lv-v2-foot img{height:22px;display:block;margin-bottom:10px}
+html body .lv-v2-foot h4{margin:0 0 10px;color:#fff;font-size:13px;font-weight:600}
+html body .lv-v2-foot a{display:block;color:#C9D3CF;text-decoration:none;margin:0 0 7px}
+html body .lv-v2-foot .b{display:flex;justify-content:space-between;gap:16px;border-top:1px solid rgba(255,255,255,.1);margin-top:32px;padding-top:18px;color:#8FA39B;font-size:12px}
+@media(max-width:900px){html body #flow-nav{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:6px 14px 16px!important}html body #flow-nav button{font-size:0!important}html body #flow-nav button.active{font-size:11px!important;grid-column:auto}html body .map-context{position:static!important;top:auto!important;margin:16px 12px 0!important}html body #flow-nav{margin:0 12px 8px!important}html body .lv-v2-foot .t{grid-template-columns:1fr 1fr}}
+
+
+html body .lv-v2-foot{display:block;overflow-wrap:anywhere}
+html body .lv-v2-foot a:is(:hover,:focus-visible){color:white;text-decoration:underline}
+html body .lv-v2-foot .brand{grid-column:1/-1}
+@media(min-width:901px){html body .lv-v2-foot .brand{grid-column:auto}}
+html body .module-example-overlay{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+html body .module-example-drawer{animation:drawer-in .18s ease-out}
+main#app .module-attachment-zone>div{width:100%;min-width:0}
+main#app .module-template-tools{border-top:0;padding-top:0}
+@media(max-width:700px){
+ html body .module-example-drawer{width:100%;border-radius:0!important}
+ html body .lv-v2-foot .b{flex-direction:column}
+}
+
+}
+
+@scope (html:has(body:not(.secure-workspace) #app[data-view="guide"])) {
+/* Long single-line English copy can widen the implicit grid column beyond #app. */
+.recovery-guide-page:lang(en){grid-template-columns:minmax(0,1fr)}
+.recovery-guide-page:lang(en) .guide-definition>p:last-child,
+.recovery-guide-page:lang(en) .guide-modules-heading h2{white-space:normal}
+main#app .guide-intro h1,main#app .guide-intro h1 span{text-wrap:balance}
+main#app .guide-intro h1{margin-bottom:28px}
+main#app .guide-intro .guide-lead{margin-top:0}
+}
+
+@scope (html:has(body.attachment-drawer-open:not(.secure-workspace))) {
+/* 添加附件面板：按 Bato Part 4 附件弹窗的版式，配色用 #12362C 和浅绿 */
+body.attachment-drawer-open #overlay-root{background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.attachment-drawer-open #overlay-root::before{content:"";position:fixed;inset:0;background:rgba(18,54,44,.40)!important;backdrop-filter:blur(6px)!important;-webkit-backdrop-filter:blur(6px)!important}
+body.attachment-drawer-open main#app[data-view="attachments"]{box-sizing:border-box;inset:0 0 0 auto!important;width:min(680px,calc(100vw - 24px))!important;max-width:none!important;height:100vh!important;max-height:none!important;overflow:auto!important;padding:56px 44px 40px!important;background:#F7F5F0!important;border-radius:24px 0 0 24px;box-shadow:0 24px 64px rgba(7,30,24,.28)!important;font-family:Inter,"PingFang SC","Noto Sans SC",system-ui,sans-serif;color:#12362C}
+main#app[data-view="attachments"] .lv-x{position:absolute;top:22px;left:24px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#12362C;font-size:26px;line-height:1;cursor:pointer;padding:0;min-height:0}
+main#app[data-view="attachments"] .lv-x:hover{background:#E1EEE5}
+main#app[data-view="attachments"] .module-heading{text-align:center;margin:0 0 24px}
+main#app[data-view="attachments"] .module-heading .eyebrow{margin:0 auto 6px;color:#9a7a3c;letter-spacing:.08em;font-size:12px}
+body.attachment-drawer-open main#app[data-view="attachments"] h1{font-size:28px!important;font-weight:600;margin:0;color:#12362C;letter-spacing:0}
+main#app[data-view="attachments"] .drawer-guidance{display:grid;grid-template-columns:44px 1fr;column-gap:16px;align-items:start;background:#E1EEE5!important;border:0!important;border-radius:20px;padding:20px 22px;margin:0 0 20px}
+main#app[data-view="attachments"] .drawer-guidance::before{content:"";grid-row:1 / span 9;width:44px;height:44px;border-radius:50%;background:#CFE4D6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2312362C'%3E%3Cpath d='M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.9-4.9 1.4 1.4-6.3 6.3z'/%3E%3C/svg%3E") center/20px no-repeat}
+main#app[data-view="attachments"] .drawer-guidance p{grid-column:2;margin:0 0 6px;font-size:14px;line-height:1.6;color:#12362C}
+main#app[data-view="attachments"] .drawer-guidance p:first-child{font-size:16px;font-weight:600;margin-bottom:8px}
+main#app[data-view="attachments"] .drawer-guidance p:last-child{margin-bottom:0}
+main#app[data-view="attachments"] .drawer-guidance + p{text-align:center;color:#52645C;font-size:14px;margin:0 0 32px}
+main#app[data-view="attachments"] .lv-upload-head{text-align:center;margin:0 0 16px}
+main#app[data-view="attachments"] .lv-upload-head h2,main#app[data-view="attachments"] .lv-files-head{font-size:20px!important;font-weight:600;margin:0 0 6px;color:#12362C;text-align:center}
+main#app[data-view="attachments"] .lv-upload-head .single-upload-hint{margin:0;color:#52645C;font-weight:400;font-size:14px}
+main#app[data-view="attachments"] .upload-card{background:#fff!important;border:1px solid #E4ECE6!important;border-radius:24px!important;padding:28px!important;box-shadow:none!important;display:flex;flex-direction:column;gap:0}
+main#app[data-view="attachments"] .upload-card .field:not([hidden]){display:block;font-size:13px;font-weight:600;color:#12362C;margin:0 0 20px}
+main#app[data-view="attachments"] .upload-card select,main#app[data-view="attachments"] .upload-card textarea{display:block;width:100%;margin-top:8px;border:1px solid #C9DCCF!important;border-radius:999px;background:#fff;color:#12362C;font-weight:400;font-size:14px;font-family:inherit;padding:11px 18px;box-shadow:none!important;outline:none}
+main#app[data-view="attachments"] .upload-card textarea{border-radius:18px;min-height:110px}
+main#app[data-view="attachments"] .upload-card select:focus,main#app[data-view="attachments"] .upload-card textarea:focus{border-color:#12362C!important}
+main#app[data-view="attachments"] .upload-card .scope-help{display:block;margin-top:8px;font-weight:400;font-size:12px;color:#52645C}
+main#app[data-view="attachments"] .lv-drop{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:8px;padding:28px 20px;border:1.5px dashed #9DBBA8;border-radius:20px;background:#FBFCFA;font-weight:400}
+main#app[data-view="attachments"] .lv-drop::before{content:"";width:44px;height:44px;border-radius:50%;background:#E1EEE5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2312362C' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 3v5h5M12 17v-6M9.5 13.5 12 11l2.5 2.5'/%3E%3C/svg%3E") center/22px no-repeat}
+main#app[data-view="attachments"] .lv-drop input[type=file]:not([data-en-file-picker]){border:0!important;background:none!important;box-shadow:none!important;padding:0!important;width:auto!important;font-weight:400;font-size:14px;font-family:inherit;color:#52645C;max-width:100%;text-align:center}
+main#app[data-view="attachments"] .lv-drop input[type=file]:not([data-en-file-picker])::file-selector-button{display:block;margin:0 auto 10px;border:0;border-radius:12px;background:#E1EEE5;color:#12362C;font-weight:600;font-size:14px;font-family:inherit;padding:11px 22px;cursor:pointer}
+main#app[data-view="attachments"] #upload{order:5;width:100%;margin:4px 0 20px;border:0;border-radius:14px;background:#12362C;color:#fff;font-weight:600;font-size:15px;font-family:inherit;padding:14px;min-height:0}
+main#app[data-view="attachments"] #upload.lv-off{background:#E1EEE5;color:#7FA08F}
+main#app[data-view="attachments"] .attachment-upload-steps{order:6;list-style:none;counter-reset:s;margin:0 0 16px;padding:18px 22px;background:#EEF5F0;border-radius:18px;font-size:13px;color:#12362C;display:block}
+main#app[data-view="attachments"] .attachment-upload-steps li{counter-increment:s;margin:0 0 4px;padding:0}
+main#app[data-view="attachments"] .attachment-upload-steps li::before{content:counter(s) ". "}
+main#app[data-view="attachments"] .upload-policy{order:7;margin:0;background:#E1EEE5;border-radius:20px;padding:0;border:0}
+main#app[data-view="attachments"] .upload-policy summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:18px 22px;font-weight:600;font-size:14px;color:#12362C;cursor:pointer}
+main#app[data-view="attachments"] .upload-policy summary::-webkit-details-marker{display:none}
+main#app[data-view="attachments"] .upload-policy summary::after{content:"";width:22px;height:22px;border-radius:50%;background:#12362C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") center/14px no-repeat;flex:none}
+main#app[data-view="attachments"] .upload-policy[open] summary::after{transform:rotate(180deg)}
+main#app[data-view="attachments"] .upload-policy .lv-box{margin:0 12px 12px;background:#fff;border-radius:16px;padding:18px 20px;font-size:13px;line-height:1.6;color:#12362C}
+main#app[data-view="attachments"] .upload-policy .lv-box p{margin:10px 0 0;color:#12362C}
+main#app[data-view="attachments"] .upload-policy ul{list-style:none;margin:0;padding:0}
+main#app[data-view="attachments"] .upload-policy li{position:relative;padding-left:24px;margin:0 0 6px}
+main#app[data-view="attachments"] .upload-policy li::before{content:"✓";position:absolute;left:0;top:2px;width:16px;height:16px;border-radius:50%;background:#12362C;color:#fff;font-size:10px;line-height:16px;text-align:center;font-weight:700}
+main#app[data-view="attachments"] .lv-files{margin-top:40px}
+main#app[data-view="attachments"] .lv-files>h2{margin-bottom:16px!important}
+main#app[data-view="attachments"] .attachment-account-group{background:#fff;border:1px solid #E4ECE6;border-radius:24px;padding:24px 28px;margin:0 0 16px}
+main#app[data-view="attachments"] .attachment-account-group>h3{font-size:14px;font-weight:600;margin:0 0 16px;color:#12362C}
+main#app[data-view="attachments"] .uploaded-file{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;display:grid;grid-template-columns:56px 1fr;column-gap:16px}
+main#app[data-view="attachments"] .uploaded-file::before{content:"";grid-row:1 / span 3;width:56px;height:56px;border-radius:14px;background:#EEF5F0;color:#B3423A;font-weight:700;font-size:11px;line-height:56px;text-align:center}
+main#app[data-view="attachments"] .uploaded-file[data-lv-kind]::before{content:attr(data-lv-kind)}
+main#app[data-view="attachments"] .uploaded-file>strong{grid-column:2;font-size:14px}
+main#app[data-view="attachments"] .uploaded-file>p{grid-column:2;margin:2px 0 0;font-size:13px;color:#52645C}
+main#app[data-view="attachments"] .uploaded-file>p+p{color:#7A8A82;font-size:12px}
+main#app[data-view="attachments"] .uploaded-file .actions{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;padding-top:20px;border-top:1px solid #E4ECE6;justify-content:flex-start;position:static!important;background:none!important;box-shadow:none!important}
+main#app[data-view="attachments"] .uploaded-file .actions>*{display:inline-flex;align-items:center;gap:8px;border:1px solid #C9DCCF!important;border-radius:12px;background:#fff!important;color:#12362C!important;font-weight:600;font-size:14px;font-family:inherit;padding:9px 16px;min-height:0;margin:0}
+main#app[data-view="attachments"] .uploaded-file .actions>.danger{border-color:#F0C4C4!important;color:#C93A3A!important}
+main#app[data-view="attachments"] .uploaded-file .actions>*::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+main#app[data-view="attachments"] [data-view-file]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E")}
+main#app[data-view="attachments"] .uploaded-file .actions>label{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M21 12a9 9 0 0 1-15.5 6.2M3 12A9 9 0 0 1 18.5 5.8M18 2v4h-4M6 22v-4h4'/%3E%3C/svg%3E")}
+main#app[data-view="attachments"] [data-delete-file]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15M10 11v6M14 11v6'/%3E%3C/svg%3E")}
+main#app[data-view="attachments"] .lv-store{margin:24px 0 0}
+main#app[data-view="attachments"] .lv-store .capacity{display:flex;justify-content:space-between;margin:0 0 8px;font-size:13px;color:#12362C}
+main#app[data-view="attachments"] .lv-store .capacity b{font-weight:600}
+main#app[data-view="attachments"] .lv-bar{height:6px;border-radius:6px;background:#E1EAE4;overflow:hidden}
+main#app[data-view="attachments"] .lv-bar i{display:block;height:100%;background:#12362C;min-width:6px}
+main#app[data-view="attachments"] #message{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:16px 0 0!important;color:#2E7D55!important;font-size:13px;font-weight:600}
+main#app[data-view="attachments"] #message.error{color:var(--danger)!important}
+main#app[data-view="attachments"] #attachment-upload-error{order:5}
+main#app[data-view="attachments"] #message:empty{display:none}
+body.attachment-drawer-open main#app[data-view="attachments"] .drawer-return-bar,main#app[data-view="attachments"] .drawer-return-bar{position:static!important;width:auto!important;max-width:none!important;display:flex;justify-content:center;margin:32px 0 0;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+main#app[data-view="attachments"] .drawer-return-bar button{margin:0!important;border:0;border-radius:14px;background:#12362C!important;color:#fff!important;font-weight:600;font-size:15px;font-family:inherit;padding:13px 32px;min-height:0}
+@media(max-width:700px){
+ body.attachment-drawer-open main#app[data-view="attachments"]{inset:0!important;width:100vw!important;padding:56px 18px 28px!important;border-radius:0}
+ main#app[data-view="attachments"] .lv-x{top:14px;left:12px}
+ body.attachment-drawer-open main#app[data-view="attachments"] h1{font-size:24px!important}
+ main#app[data-view="attachments"] .drawer-guidance{grid-template-columns:1fr;padding:18px}
+ main#app[data-view="attachments"] .drawer-guidance::before{grid-row:auto;margin-bottom:10px}
+ main#app[data-view="attachments"] .drawer-guidance p{grid-column:1}
+ main#app[data-view="attachments"] .upload-card{padding:20px 16px!important;border-radius:20px!important}
+ main#app[data-view="attachments"] .attachment-account-group{padding:20px 16px}
+ main#app[data-view="attachments"] .uploaded-file .actions>*{flex:1 1 auto;justify-content:center}
+ main#app[data-view="attachments"] .drawer-return-bar button{width:100%}
+}
+
+main#app[data-view="attachments"] h1,main#app[data-view="attachments"] h2,main#app[data-view="attachments"] h3,main#app[data-view="attachments"] strong,main#app[data-view="attachments"] button,main#app[data-view="attachments"] select,main#app[data-view="attachments"] textarea{font-family:Inter,"PingFang SC","Noto Sans SC",system-ui,sans-serif!important}
+main#app[data-view="attachments"]:lang(en) .drawer-guidance strong,main#app[data-view="attachments"]:lang(en) .upload-policy strong{margin-right:.3em}
+
+main#app[data-view="attachments"] #new-file-conditions:empty{display:none}
+body.attachment-drawer-open #overlay-root,body.attachment-drawer-open #overlay-root::before{z-index:900!important}body.attachment-drawer-open main#app[data-view="attachments"]{z-index:910!important}
+
+
+body.attachment-drawer-open main#app[data-view="attachments"]{height:100dvh!important;overscroll-behavior:contain;overflow-wrap:anywhere}
+main#app[data-view="attachments"] .module-heading h1{margin:0}
+main#app[data-view="attachments"] .upload-policy .lv-no{border-left:3px solid #D64545}
+main#app[data-view="attachments"] .upload-policy .lv-no::before{content:"× ";color:#C93A3A}
+main#app[data-view="attachments"] .upload-card [hidden]{display:none!important}
+main#app[data-view="attachments"] .attachment-summary-group>h3:is(:empty,:last-child,:has(+h3)){display:none}
+main#app[data-view="attachments"] .lv-drop .lv-pick{background:#E1EEE5;color:#12362C;border:0;border-radius:12px;font-size:14px;padding:11px 22px}
+main#app[data-view="attachments"] .lv-drop .lv-pick-name{font-size:14px;color:#52645C}
+main#app[data-view="attachments"] .lv-drop .en-file-picker{flex-direction:column!important;border:0!important;padding:0!important;background:none!important;max-width:100%}
+main#app[data-view="attachments"] .lv-drop .en-file-picker__button{background:#E1EEE5!important;color:#12362C!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html body .module-example-drawer,body.attachment-drawer-open main#app[data-view="attachments"]{animation:none}
+}

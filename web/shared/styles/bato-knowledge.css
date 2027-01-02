@@ -1,5 +1,5 @@
 /* KB-01 · Bato knowledge landing page. Keep article and search views independent. */
-body:has(.knowledge-page) :is(#site-header.bh,#site-footer,.hb-foot){background:#132820}
+body:has(.knowledge-page) :is(#site-header.bh,#site-footer,.hb-foot){background:var(--lv-topbar)}
 #main .knowledge-page{--kb-edge:64px;--kb-line:1px solid rgba(16,28,28,.1);overflow-wrap:anywhere}
 #main .knowledge-page :is(.lv-wrap,.knowledge-hero>div){
   width:100%;max-width:1440px;margin-inline:auto;padding-inline:var(--kb-edge);

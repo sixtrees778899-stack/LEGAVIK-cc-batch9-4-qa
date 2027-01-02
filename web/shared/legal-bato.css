@@ -1,6 +1,6 @@
 .hb-kicker{font-size:14px;font-weight:500;line-height:17px;color:#b87d00}
 .hb-kicker.hb-gold{color:#efac1d}
-#site-header.bh{display:block;position:relative;z-index:30;height:auto;background:#101c1c;border:0;box-shadow:none;font-family:Inter,"SF Pro Display","PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#site-header.bh{display:block;position:relative;z-index:30;height:auto;background:var(--lv-topbar);border:0;box-shadow:none;font-family:Inter,"SF Pro Display","PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 #site-header.bh *{box-sizing:border-box;margin:0}
 #site-header.bh :is(a,button){min-width:0;min-height:0;text-decoration:none;color:inherit;font:inherit;background:none;border:0;padding:0;cursor:pointer;box-shadow:none;transform:none}
 #site-header.bh svg{display:block}
@@ -114,7 +114,7 @@ body {
 main { max-inline-size: none; padding: 0; }
 
 .lg-brand {
-  background: #132820;
+  background: var(--lv-topbar);
   padding: 33px max(56px, 50% - 664px);
 }
 

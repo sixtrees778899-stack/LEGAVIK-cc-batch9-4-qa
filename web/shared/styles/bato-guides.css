@@ -103,7 +103,7 @@
 }
 
 /* Security & privacy, both release environments */
-body:has(#main .guide-security) :is(#site-header.bh,#site-footer .hb-foot){background:#132820}
+body:has(#main .guide-security) :is(#site-header.bh,#site-footer .hb-foot){background:var(--lv-topbar)}
 #main .guide-security .guide-art{
   border-radius:0;
   box-shadow:none;
